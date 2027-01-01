@@ -2,1569 +2,1203 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Incredible Life - IL Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Incredible Life - Routine builder and Tracker</title>
 
   <!-- PWA Meta & Icons -->
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#071029" />
+  <meta name="theme-color" content="#1F2937" />
   <link rel="apple-touch-icon" href="icon-192.png" />
 
-  <!-- Google Font: Ubuntu (400, 500, 700) -->
+  <!-- Typography: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
+          colors: {
+            obsidian: '#0B1120',
+            charcoal: '#111827',
+            topBar: '#1F2937',
+            topBorder: '#374151',
+            cobalt: '#0047AB',
+            pureWhite: '#FFFFFF',
+            skyTint: '#AFDBF5',
+            deepNavy: '#1A2C5B',
+            pageBase: '#F4F9FD',
+            emeraldDone: '#10B981',
+            goldStreak: '#F59E0B',
+          },
           fontFamily: {
-            sans: ['Ubuntu', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
     };
   </script>
 
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
     }
 
-    *, *::before, *::after {
-      font-family: 'Ubuntu', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background-color: #F4F7FC;
-      color: #0F172A;
-      -webkit-tap-highlight-color: transparent;
+    html, body {
+      background-color: #F4F9FD;
+      color: #1A2C5B;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .dark body {
-      background-color: #071029;
-      color: #F8FAFC;
+    .app-card {
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1px solid #AFDBF5;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
-    /* Glassmorphic Card Surface */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(191, 219, 254, 0.72);
-    }
-
-    .dark .glass-card {
-      background: rgba(15, 29, 64, 0.86);
-      border: 1px solid rgba(59, 130, 246, 0.22);
-    }
-
-    /* High-Contrast Custom Rounded-Square Parent Checkbox (24x24px) */
+    /* High-contrast custom parent checkbox (24x24px) */
     .il-checkbox {
       width: 24px;
       height: 24px;
+      min-width: 24px;
+      min-height: 24px;
       border-radius: 7px;
+      border: 2px solid #0B1120;
+      background-color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      border: 2px solid #94A3B8;
-      background-color: #FFFFFF;
-      color: transparent;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
+      transition: all 0.16s ease;
+      padding: 0;
     }
-
     .il-checkbox:hover {
-      border-color: #2563EB;
-      background-color: #EFF6FF;
+      border-color: #0047AB;
+      background-color: #AFDBF5;
     }
-
-    .dark .il-checkbox {
-      border: 2px solid #60A5FA;
-      background-color: rgba(15, 23, 42, 0.65);
-    }
-
-    .dark .il-checkbox:hover {
-      border-color: #93C5FD;
-      background-color: rgba(30, 58, 138, 0.5);
-    }
-
-    .il-checkbox.checked,
-    .dark .il-checkbox.checked {
-      border-color: #10B981;
+    .il-checkbox.checked {
       background-color: #10B981;
-      color: #FFFFFF;
+      border-color: #10B981;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
     }
 
-    /* High-Contrast Custom Rounded-Square Sub-task Checkbox (20x20px) */
+    /* High-contrast custom sub-task checkbox (20x20px) */
     .il-sub-checkbox {
       width: 20px;
       height: 20px;
+      min-width: 20px;
+      min-height: 20px;
       border-radius: 6px;
+      border: 2px solid #111827;
+      background-color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      border: 2px solid #94A3B8;
-      background-color: #FFFFFF;
-      color: transparent;
-      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
+      transition: all 0.16s ease;
+      padding: 0;
     }
-
     .il-sub-checkbox:hover {
-      border-color: #2563EB;
-      background-color: #EFF6FF;
+      border-color: #0047AB;
+      background-color: #AFDBF5;
     }
-
-    .dark .il-sub-checkbox {
-      border: 2px solid #60A5FA;
-      background-color: rgba(15, 23, 42, 0.65);
-    }
-
-    .dark .il-sub-checkbox:hover {
-      border-color: #93C5FD;
-      background-color: rgba(30, 58, 138, 0.5);
-    }
-
-    .il-sub-checkbox.checked,
-    .dark .il-sub-checkbox.checked {
-      border-color: #10B981;
+    .il-sub-checkbox.checked {
       background-color: #10B981;
-      color: #FFFFFF;
-    }
-
-    /* Styled Modal Form Checkboxes */
-    .il-form-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
-      appearance: none;
-      -webkit-appearance: none;
-      border: 2px solid #94A3B8;
-      background-color: #FFFFFF;
-      display: inline-grid;
-      place-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.15s ease;
-    }
-
-    .dark .il-form-check {
-      border-color: #60A5FA;
-      background-color: rgba(15, 23, 42, 0.65);
-    }
-
-    .il-form-check::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      transform: scale(0);
-      transition: 120ms transform ease-in-out;
-      box-shadow: inset 1em 1em #FFFFFF;
-      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-    }
-
-    .il-form-check:checked {
       border-color: #10B981;
-      background-color: #10B981;
     }
 
-    .il-form-check:checked::before {
-      transform: scale(1);
+    /* Upgraded Progress Bar Shimmer */
+    @keyframes progressShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
     }
-
-    /* Accordion Smooth Expand */
-    .accordion-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .accordion-content.expanded {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
+    .progress-fill-shimmer {
+      position: relative;
       overflow: hidden;
     }
-
-    /* Progress Bar Shimmer at 100% */
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-    .progress-shimmer {
-      background-image: linear-gradient(90deg, #10B981 0%, #34D399 40%, #6EE7B7 55%, #34D399 70%, #10B981 100%);
-      background-size: 200% 100%;
-      animation: shimmer 2.2s linear infinite;
-    }
-
-    /* Micro-animations */
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .card-enter {
-      animation: cardEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes checkPop {
-      0% { transform: scale(0.84); }
-      55% { transform: scale(1.15); }
-      100% { transform: scale(1); }
-    }
-    .check-pop {
-      animation: checkPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes ringPulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
-      100% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-    }
-    .ring-pulse {
-      animation: ringPulse 0.45s ease-out;
-    }
-
-    @keyframes modalZoom {
-      from { opacity: 0; transform: scale(0.95) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-zoom {
-      animation: modalZoom 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes timerBounce {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-    .timer-done-bounce {
-      animation: timerBounce 0.45s ease 2;
-    }
-
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.35; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-    .star-twinkle {
-      transform-origin: center;
-      transform-box: fill-box;
-      animation: starTwinkle 4s ease-in-out infinite;
+    .progress-fill-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+      animation: progressShimmer 2.4s ease-in-out infinite;
     }
 
     @keyframes moonFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
+      50% { transform: translateY(-6px); }
     }
     .moon-float {
-      animation: moonFloat 8s ease-in-out infinite;
+      animation: moonFloat 7s ease-in-out infinite;
     }
 
-    #realMoonGlow {
-      transition: opacity 0.6s ease;
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalIn 0.18s ease-out forwards;
     }
 
-    @media (hover: hover) {
-      .task-actions {
-        opacity: 0.65;
-        transition: opacity 0.15s ease;
-      }
-      .task-card:hover .task-actions {
-        opacity: 1;
-      }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+    .toast-animate {
+      animation: toastIn 0.2s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen transition-colors duration-300 selection:bg-blue-100 dark:selection:bg-blue-900/50">
+<body class="min-h-screen relative selection:bg-[#AFDBF5] selection:text-[#0B1120]">
 
-  <!-- ==================== INTERACTIVE REAL MOON PARALLAX BACKGROUND ==================== -->
-  <div id="moonBgLayer" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#EAF1FF] via-[#F4F7FC] to-[#E2ECFA] dark:from-[#030816] dark:via-[#071029] dark:to-[#0A183B] transition-colors duration-300"></div>
+  <!-- ==================== INTERACTIVE BACKGROUND (STARFIELD + PARALLAX MOON) ==================== -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <canvas id="starfieldCanvas" class="absolute inset-0 w-full h-full"></canvas>
 
-    <!-- Twinkling Starfield -->
-    <svg class="absolute inset-0 w-full h-full opacity-25 dark:opacity-95 transition-opacity duration-300" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
-      <circle cx="85" cy="95" r="1.8" class="fill-blue-400 dark:fill-white star-twinkle" style="animation-delay:0s" />
-      <circle cx="195" cy="215" r="1.3" class="fill-blue-300 dark:fill-sky-100 star-twinkle" style="animation-delay:1.1s" />
-      <circle cx="340" cy="65" r="2.1" class="fill-sky-400 dark:fill-white star-twinkle" style="animation-delay:0.4s" />
-      <circle cx="485" cy="180" r="1.2" class="fill-blue-300 dark:fill-sky-200 star-twinkle" style="animation-delay:2.0s" />
-      <circle cx="620" cy="105" r="1.7" class="fill-blue-400 dark:fill-white star-twinkle" style="animation-delay:0.8s" />
-      <circle cx="775" cy="240" r="1.5" class="fill-sky-300 dark:fill-white star-twinkle" style="animation-delay:1.5s" />
-      <circle cx="910" cy="80" r="2.2" class="fill-blue-300 dark:fill-sky-100 star-twinkle" style="animation-delay:0.3s" />
-      <circle cx="1095" cy="160" r="1.6" class="fill-blue-400 dark:fill-white star-twinkle" style="animation-delay:1.9s" />
-      <circle cx="1140" cy="390" r="1.9" class="fill-sky-300 dark:fill-white star-twinkle" style="animation-delay:0.6s" />
-      <circle cx="120" cy="430" r="1.4" class="fill-blue-300 dark:fill-sky-200 star-twinkle" style="animation-delay:2.3s" />
-      <circle cx="280" cy="560" r="1.7" class="fill-blue-400 dark:fill-white star-twinkle" style="animation-delay:1.2s" />
-      <circle cx="990" cy="520" r="1.5" class="fill-sky-300 dark:fill-white star-twinkle" style="animation-delay:0.9s" />
-      <circle cx="720" cy="650" r="1.3" class="fill-blue-300 dark:fill-sky-100 star-twinkle" style="animation-delay:1.7s" />
-      <circle cx="430" cy="700" r="1.8" class="fill-blue-400 dark:fill-white star-twinkle" style="animation-delay:0.5s" />
-      <circle cx="850" cy="725" r="1.2" class="fill-sky-300 dark:fill-white star-twinkle" style="animation-delay:2.1s" />
-    </svg>
-
-    <!-- Parallax Real Full Moon Sphere -->
-    <div id="moonParallaxWrap" class="absolute top-20 right-2 sm:top-24 sm:right-10 md:right-16 w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 will-change-transform">
+    <div id="moonParallaxWrap" class="absolute top-16 right-2 sm:top-20 sm:right-8 md:right-14 w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 will-change-transform">
       <div class="w-full h-full moon-float relative flex items-center justify-center">
-        <div id="realMoonGlow" class="absolute inset-[-18%] rounded-full opacity-30"
-          style="background: radial-gradient(circle, rgba(219,234,254,0.78) 0%, rgba(147,197,253,0.34) 42%, rgba(37,99,235,0) 72%);"></div>
-        <svg id="realMoonSvg" viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_0_24px_rgba(191,219,254,0.55)] opacity-75 dark:opacity-95 transition-all duration-500">
+        <div id="realMoonGlow" class="absolute inset-[-18%] rounded-full opacity-20 transition-opacity duration-500"
+             style="background: radial-gradient(circle, rgba(175,219,245,0.72) 0%, rgba(0,71,171,0.16) 48%, rgba(244,249,253,0) 74%);"></div>
+        <svg id="realMoonSvg" viewBox="0 0 240 240" class="w-full h-full opacity-35 transition-all duration-500">
           <defs>
-            <radialGradient id="bgMoonBase" cx="54%" cy="44%" r="54%">
-              <stop offset="0%" stop-color="#F8FAFC" />
-              <stop offset="55%" stop-color="#E2E8F0" />
-              <stop offset="85%" stop-color="#CBD5E1" />
-              <stop offset="100%" stop-color="#94A3B8" />
+            <radialGradient id="bgMoonGrad" cx="54%" cy="44%" r="54%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="56%" stop-color="#AFDBF5" />
+              <stop offset="86%" stop-color="#60A5FA" />
+              <stop offset="100%" stop-color="#0047AB" />
             </radialGradient>
-            <radialGradient id="bgMoonShade" cx="25%" cy="30%" r="72%">
-              <stop offset="0%" stop-color="#0F172A" stop-opacity="0.22" />
-              <stop offset="45%" stop-color="#334155" stop-opacity="0.06" />
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.18" />
-            </radialGradient>
-            <clipPath id="bgMoonClip">
-              <circle cx="120" cy="120" r="106" />
-            </clipPath>
+            <clipPath id="bgMoonClip"><circle cx="120" cy="120" r="106" /></clipPath>
           </defs>
-          <circle cx="120" cy="120" r="108" fill="none" stroke="rgba(226,232,240,0.4)" stroke-width="2" />
+          <circle cx="120" cy="120" r="108" fill="none" stroke="rgba(11,17,32,0.18)" stroke-width="1.5" />
           <g clip-path="url(#bgMoonClip)">
-            <circle cx="120" cy="120" r="106" fill="url(#bgMoonBase)" />
-            <path d="M52,68 C68,54 96,52 108,68 C118,82 102,102 88,108 C72,114 54,104 46,90 C42,82 44,74 52,68 Z" fill="#B8C2CE" opacity="0.58" />
-            <path d="M114,48 C132,42 158,46 168,62 C174,72 162,84 148,86 C132,88 118,76 112,64 C108,58 108,52 114,48 Z" fill="#C4CDD8" opacity="0.5" />
-            <path d="M148,96 C166,86 190,94 198,112 C206,128 196,148 178,154 C162,158 144,146 138,132 C132,118 136,104 148,96 Z" fill="#AEB9C6" opacity="0.56" />
-            <path d="M62,124 C78,118 96,128 104,144 C112,162 102,182 86,188 C70,192 52,180 48,164 C44,148 48,132 62,124 Z" fill="#BFC9D5" opacity="0.45" />
-            <path d="M116,158 C132,150 156,154 166,170 C172,182 162,196 146,198 C130,200 112,190 108,176 C106,168 108,162 116,158 Z" fill="#B4BEC9" opacity="0.52" />
-            <ellipse cx="98" cy="118" rx="9" ry="7" fill="#9FAAB8" opacity="0.4" />
-            <ellipse cx="164" cy="128" rx="11" ry="8" fill="#94A3B8" opacity="0.38" />
-            <ellipse cx="192" cy="166" rx="12" ry="15" transform="rotate(-14 192 166)" fill="#9CA8B6" opacity="0.44" />
-            <ellipse cx="136" cy="76" rx="6" ry="5" fill="#94A3B8" opacity="0.35" />
-            <circle cx="80" cy="168" r="5" fill="#E2E8F0" opacity="0.65" />
-            <circle cx="120" cy="120" r="106" fill="url(#bgMoonShade)" />
-            <path d="M120,16 A104,104 0 0,1 224,120" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.6" />
+            <circle cx="120" cy="120" r="106" fill="url(#bgMoonGrad)" />
+            <ellipse cx="82" cy="86" rx="28" ry="20" fill="#0047AB" opacity="0.18" />
+            <ellipse cx="152" cy="76" rx="20" ry="14" fill="#1A2C5B" opacity="0.14" />
+            <ellipse cx="164" cy="136" rx="24" ry="20" fill="#0047AB" opacity="0.16" />
+            <ellipse cx="104" cy="166" rx="26" ry="17" fill="#1A2C5B" opacity="0.12" />
+            <circle cx="128" cy="116" r="10" fill="#0047AB" opacity="0.14" />
           </g>
         </svg>
       </div>
     </div>
   </div>
 
-  <!-- ==================== DEDICATED STICKY TOP BAR (ONLY LOGO & NAME, LEFT) ==================== -->
-  <header class="sticky top-0 z-30 bg-white/80 dark:bg-[#071029]/85 backdrop-blur-md border-b border-blue-200/70 dark:border-blue-500/20">
-    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-start gap-3">
-      <!-- Circular Midnight-Navy Full Moon SVG Logo -->
-      <div class="w-10 h-10 rounded-full bg-[#071029] shrink-0 flex items-center justify-center shadow-md ring-2 ring-blue-300/50 relative overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 64 64" class="w-full h-full">
-          <defs>
-            <radialGradient id="logoMoonGrad" cx="56%" cy="42%" r="54%">
-              <stop offset="0%" stop-color="#FFFFFF" />
-              <stop offset="60%" stop-color="#E2E8F0" />
-              <stop offset="100%" stop-color="#94A3B8" />
-            </radialGradient>
-            <radialGradient id="logoHalo" cx="50%" cy="50%" r="50%">
-              <stop offset="56%" stop-color="#93C5FD" stop-opacity="0.4" />
-              <stop offset="100%" stop-color="#071029" stop-opacity="0" />
-            </radialGradient>
-            <clipPath id="logoMoonClip">
-              <circle cx="32" cy="32" r="21" />
-            </clipPath>
-          </defs>
-          <circle cx="10" cy="12" r="1" fill="#FFFFFF" opacity="0.9" />
-          <circle cx="53" cy="11" r="0.9" fill="#E0F2FE" opacity="0.85" />
-          <circle cx="9" cy="49" r="0.8" fill="#FFFFFF" opacity="0.75" />
-          <circle cx="55" cy="47" r="1.1" fill="#FFFFFF" opacity="0.85" />
-          <circle cx="20" cy="7" r="0.6" fill="#BFDBFE" opacity="0.7" />
-          <circle cx="44" cy="57" r="0.7" fill="#FFFFFF" opacity="0.8" />
-          <circle cx="32" cy="32" r="27" fill="url(#logoHalo)" />
-          <g clip-path="url(#logoMoonClip)">
-            <circle cx="32" cy="32" r="21" fill="url(#logoMoonGrad)" />
-            <ellipse cx="24" cy="24" rx="7" ry="5" fill="#B6C0CC" opacity="0.62" />
-            <ellipse cx="38" cy="20" rx="5" ry="3.5" fill="#C4CDD8" opacity="0.52" />
-            <ellipse cx="42" cy="34" rx="6" ry="5" fill="#AEB8C5" opacity="0.58" />
-            <ellipse cx="28" cy="41" rx="6.5" ry="4.5" fill="#BFC9D5" opacity="0.48" />
-            <circle cx="46" cy="41" r="2.6" fill="#9FAAB8" opacity="0.5" />
-            <circle cx="21" cy="35" r="2" fill="#94A3B8" opacity="0.4" />
-          </g>
-        </svg>
+  <!-- ==================== STICKY DARK GREY TOP BAR (#1F2937) ==================== -->
+  <header class="sticky top-0 z-30 bg-[#1F2937] border-b border-[#374151] shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Square rounded-lg #1A2C5B Moon SVG Logo + Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[#1A2C5B] shrink-0 flex items-center justify-center shadow-sm border border-[#374151] overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="w-full h-full">
+            <defs>
+              <radialGradient id="logoMoonGrad" cx="56%" cy="42%" r="54%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="60%" stop-color="#AFDBF5" />
+                <stop offset="100%" stop-color="#0047AB" />
+              </radialGradient>
+              <clipPath id="logoMoonClip"><circle cx="32" cy="32" r="20" /></clipPath>
+            </defs>
+            <circle cx="10" cy="12" r="1.2" fill="#FFFFFF" opacity="0.95" />
+            <circle cx="54" cy="13" r="1.1" fill="#AFDBF5" opacity="0.9" />
+            <circle cx="11" cy="52" r="1.0" fill="#AFDBF5" opacity="0.75" />
+            <circle cx="53" cy="50" r="1.2" fill="#FFFFFF" opacity="0.85" />
+            <g clip-path="url(#logoMoonClip)">
+              <circle cx="32" cy="32" r="20" fill="url(#logoMoonGrad)" />
+              <ellipse cx="24" cy="24" rx="6.5" ry="4.8" fill="#0047AB" opacity="0.28" />
+              <ellipse cx="38" cy="21" rx="4.8" ry="3.3" fill="#1A2C5B" opacity="0.22" />
+              <ellipse cx="42" cy="34" rx="5.8" ry="4.8" fill="#0047AB" opacity="0.24" />
+              <ellipse cx="28" cy="41" rx="6" ry="4.2" fill="#1A2C5B" opacity="0.2" />
+            </g>
+          </svg>
+        </div>
+        <div class="min-w-0 leading-tight">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">
+            Incredible Life
+          </h1>
+          <p class="text-[10px] sm:text-[11px] font-medium tracking-wide text-gray-300 truncate">
+            Routine builder and Tracker
+          </p>
+        </div>
       </div>
-      <div class="min-w-0 leading-tight text-left">
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#0F172A] dark:text-white truncate">
-          Incredible Life
-        </h1>
-        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2563EB] dark:text-sky-300 truncate">
-          IL TRACKER
-        </p>
+
+      <!-- Compact Obsidian/Charcoal Top Buttons: Timer & Exit -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openTimerModal(300, '5m Focus')" title="Focus Timer" aria-label="Open Focus Timer"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0B1120] border border-[#374151] text-white text-xs font-semibold hover:bg-[#111827] hover:border-[#AFDBF5] active:scale-95 transition-all">
+          <svg class="w-3.5 h-3.5 text-[#AFDBF5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8" />
+            <path stroke-linecap="round" d="M12 9v4l2 2M9 2h6" />
+          </svg>
+          <span>Timer</span>
+        </button>
+
+        <button type="button" onclick="exitApp()" title="Exit App" aria-label="Exit App"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0B1120] border border-[#374151] text-white text-xs font-semibold hover:bg-rose-900/80 hover:border-rose-400 active:scale-95 transition-all">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1" />
+          </svg>
+          <span>Exit</span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-5 pb-14 space-y-5">
+  <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-4 pb-12 space-y-4">
 
-    <!-- ==================== BLENDED DAILY COVER BANNER ==================== -->
-    <div id="dayCoverBanner" class="relative h-44 sm:h-52 rounded-3xl overflow-hidden shadow-lg border border-blue-200/70 dark:border-blue-400/25 bg-gradient-to-br from-blue-900 via-blue-700 to-sky-500">
-      <img id="heroCoverImg" src="" alt="" loading="eager"
-        onerror="this.style.display='none'"
-        class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105" />
-
-      <!-- Dark-Blue Gradient Scrims -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#071029]/85 via-[#071029]/45 to-[#071029]/20"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#071029]/85 via-transparent to-[#071029]/40"></div>
-
-      <div class="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between text-white">
-        <!-- Top Row: Live Streak Pill (Top-Right) -->
-        <div class="flex items-start justify-end">
-          <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#071029]/60 backdrop-blur-md border border-amber-300/35 text-amber-200 text-xs font-bold tabular-nums shadow-md" title="Current streak">
-            <span aria-hidden="true">&#128293;</span>
-            <span id="streakCount">0</span> Day Streak
-          </span>
-        </div>
-
-        <!-- Bottom Row: Weekday Name & Subtitle + Formatted Date & % Done -->
-        <div class="flex flex-wrap items-end justify-between gap-2">
-          <div class="leading-tight drop-shadow">
-            <h2 id="heroDayName" class="text-xl sm:text-2xl font-bold tracking-tight text-white">Monday</h2>
-            <p id="heroSubtitle" class="text-[11px] sm:text-xs font-normal text-blue-100/95 mt-0.5">Misty Alpine Peaks &bull; Fresh Start</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="heroDateBadge" class="px-2.5 py-1 rounded-full bg-[#071029]/55 backdrop-blur-md border border-white/15 text-[11px] font-medium tracking-wide">
-              Today
-            </span>
-            <span id="heroDoneBadge" class="px-2.5 py-1 rounded-full bg-[#10B981]/95 backdrop-blur-md text-[11px] font-bold tabular-nums shadow-sm">
-              0% Done
-            </span>
-          </div>
-        </div>
+    <!-- ==================== COMPACT SOLID GRADIENT HEADER STRIP (84px) ==================== -->
+    <section class="relative h-[84px] w-full rounded-lg overflow-hidden shadow-md border border-[#111827]/20 flex items-center justify-between px-4 sm:px-5"
+             style="background-image: linear-gradient(135deg, #0B1120 0%, #1A2C5B 42%, #0047AB 100%);">
+      <div class="min-w-0">
+        <p id="heroDayName" class="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate">Friday</p>
+        <p id="heroDateBadge" class="text-xs font-medium text-[#AFDBF5] truncate">Jan 1, 2027</p>
       </div>
-    </div>
 
-    <!-- Segmented Tab Bar: Today | Month | Year -->
-    <div class="glass-card p-1 rounded-2xl grid grid-cols-3 gap-1 shadow-sm" role="tablist">
-      <button type="button" role="tab" data-tab="today" onclick="switchTab('today')"
-        class="tab-btn py-2 rounded-xl text-sm font-medium transition-all active:scale-95">Today</button>
-      <button type="button" role="tab" data-tab="month" onclick="switchTab('month')"
-        class="tab-btn py-2 rounded-xl text-sm font-medium transition-all active:scale-95">Month</button>
-      <button type="button" role="tab" data-tab="year" onclick="switchTab('year')"
-        class="tab-btn py-2 rounded-xl text-sm font-medium transition-all active:scale-95">Year</button>
-    </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B1120]/55 border border-[#F59E0B]/70 text-[#FCD34D] text-[11px] font-bold tabular-nums">
+          <span aria-hidden="true">&#128293;</span>
+          <span id="streakCount">0</span>
+        </span>
+        <span id="heroDoneBadge" class="px-2.5 py-1 rounded-full bg-[#0B1120]/55 border border-[#10B981]/70 text-[#A7F3D0] text-[11px] font-bold tabular-nums">
+          0% Done
+        </span>
+      </div>
+    </section>
 
-    <!-- ==================== TODAY VIEW ==================== -->
+    <!-- ==================== SEGMENTED TAB BAR ==================== -->
+    <nav class="app-card rounded-xl p-1 grid grid-cols-3 gap-1 shadow-sm" aria-label="Primary Views">
+      <button type="button" data-tab="today" onclick="switchTab('today')"
+              class="tab-btn py-1.5 rounded-lg text-sm font-bold bg-[#0B1120] text-white border border-[#0B1120] shadow-sm transition-all active:scale-95">
+        Today
+      </button>
+      <button type="button" data-tab="month" onclick="switchTab('month')"
+              class="tab-btn py-1.5 rounded-lg text-sm font-semibold text-[#1A2C5B] hover:bg-[#AFDBF5]/55 transition-all active:scale-95">
+        Month
+      </button>
+      <button type="button" data-tab="year" onclick="switchTab('year')"
+              class="tab-btn py-1.5 rounded-lg text-sm font-semibold text-[#1A2C5B] hover:bg-[#AFDBF5]/55 transition-all active:scale-95">
+        Year
+      </button>
+    </nav>
+
+    <!-- ==================== VIEW: TODAY (ULTRA-SIMPLE & SPACIOUS) ==================== -->
     <section id="viewToday" class="space-y-4">
+      <!-- Clean Mon–Sun Weekday Pill Row -->
+      <div id="weekdayPills" class="grid grid-cols-7 gap-1.5"></div>
 
-      <!-- Weekday Pill Bar + Copy Day & Add Actions -->
-      <div class="glass-card rounded-2xl p-3 space-y-2.5 shadow-sm">
+      <!-- UPGRADED PROGRESS BAR CARD -->
+      <div class="app-card rounded-2xl p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Schedule: <strong id="activeWeekdayLabel" class="text-[#0F172A] dark:text-white font-bold">Monday</strong>
-          </span>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="progressPctBadge" class="px-2.5 py-1 rounded-lg bg-[#0B1120] text-white text-xs font-extrabold tabular-nums shadow-sm">
+              0%
+            </span>
+            <div class="min-w-0">
+              <p id="progressLabel" class="text-xs sm:text-sm font-bold text-[#0B1120] tabular-nums leading-tight">
+                0 of 0 done
+              </p>
+              <p id="progressSkippedLabel" class="text-[11px] font-medium text-[#1A2C5B]/70 tabular-nums hidden">
+                0 skipped
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
             <button type="button" onclick="openCopyDayModal()"
-              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-[#2563EB] dark:text-sky-300 bg-blue-50/80 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 active:scale-95 transition-all">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-              Copy Day
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0B1120] bg-[#F4F9FD] border border-[#AFDBF5] hover:border-[#0B1120] active:scale-95 transition-all">
+              Copy day
             </button>
             <button type="button" onclick="openTaskModal()"
-              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-95 transition-all shadow-sm">
-              + Add Routine Item
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0B1120] border border-[#0B1120] hover:bg-[#111827] hover:shadow-md active:scale-95 transition-all">
+              + Add Routine
             </button>
           </div>
         </div>
-        <div id="weekdayPills" class="grid grid-cols-7 gap-1.5"></div>
-      </div>
 
-      <!-- Daily Progress Card -->
-      <div class="glass-card rounded-2xl p-5 shadow-sm">
-        <div class="flex items-end justify-between gap-4 mb-3">
-          <div>
-            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-0.5" id="progressSubtitle">Today's progress</p>
-            <h2 class="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-white tracking-tight" id="progressCountLabel">0 of 0 completed</h2>
+        <!-- Thick High-Impact Gradient Progress Track + Milestone Ticks -->
+        <div class="space-y-1.5">
+          <div class="relative w-full h-4 bg-[#E0F2FE] border border-[#AFDBF5] rounded-full overflow-hidden shadow-inner" aria-label="Daily progress">
+            <!-- Fill bar -->
+            <div id="progressBar"
+                 class="h-full rounded-full transition-all duration-500 ease-out progress-fill-shimmer"
+                 style="width: 0%; background-image: linear-gradient(90deg, #0047AB 0%, #1A2C5B 60%, #0B1120 100%);"></div>
+
+            <!-- Subtle vertical milestone dividers at 25%, 50%, 75% -->
+            <span class="pointer-events-none absolute top-0 bottom-0 left-1/4 w-px bg-white/60"></span>
+            <span class="pointer-events-none absolute top-0 bottom-0 left-1/2 w-px bg-white/60"></span>
+            <span class="pointer-events-none absolute top-0 bottom-0 left-3/4 w-px bg-white/60"></span>
           </div>
-          <span id="progressPercent" class="text-2xl sm:text-3xl font-bold tabular-nums text-[#2563EB] dark:text-[#3B82F6]">0%</span>
-        </div>
-        <div class="w-full h-3 bg-blue-100/80 dark:bg-slate-800 rounded-full overflow-hidden">
-          <div id="progressBar" class="h-full bg-gradient-to-r from-[#2563EB] via-[#0EA5E9] to-[#10B981] rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+
+          <!-- Milestone labels -->
+          <div class="relative flex items-center justify-between text-[10px] font-bold text-[#1A2C5B]/60 tabular-nums px-0.5">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span id="milestone100Label">100%</span>
+          </div>
         </div>
       </div>
 
-      <!-- Routine Timeline Container -->
-      <div id="timelineContainer" class="space-y-3"></div>
+      <!-- Routine Cards / Simple Empty State -->
+      <div id="tasksContainer" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== MONTH VIEW ==================== -->
+    <!-- ==================== VIEW: MONTH ==================== -->
     <section id="viewMonth" class="hidden space-y-4">
-      <div class="glass-card rounded-2xl p-3 flex items-center justify-between shadow-sm">
-        <button type="button" onclick="shiftMonth(-1)" aria-label="Previous month" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-        </button>
-        <h2 id="monthLabel" class="text-base font-bold text-[#0F172A] dark:text-white">Month Year</h2>
-        <button type="button" onclick="shiftMonth(1)" aria-label="Next month" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-        </button>
-      </div>
+      <div class="app-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="changeMonth(-1)" aria-label="Previous month"
+                  class="p-2 rounded-xl bg-[#0B1120] text-white hover:bg-[#111827] border border-[#0B1120] active:scale-95 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h2 id="monthTitleLabel" class="text-base font-bold text-[#0B1120]">January 2027</h2>
+          <button type="button" onclick="changeMonth(1)" aria-label="Next month"
+                  class="p-2 rounded-xl bg-[#0B1120] text-white hover:bg-[#111827] border border-[#0B1120] active:scale-95 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
 
-      <div class="grid grid-cols-3 gap-3">
-        <div class="glass-card rounded-2xl p-4 text-center shadow-sm">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Monthly Avg</p>
-          <p id="monthAvgStat" class="text-xl sm:text-2xl font-bold tabular-nums text-[#2563EB] dark:text-[#3B82F6] mt-1">0%</p>
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-[#0047AB]">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
         </div>
-        <div class="glass-card rounded-2xl p-4 text-center shadow-sm">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Perfect Days</p>
-          <p id="monthPerfectStat" class="text-xl sm:text-2xl font-bold tabular-nums text-[#10B981] mt-1">0</p>
-        </div>
-        <div class="glass-card rounded-2xl p-4 text-center shadow-sm">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Best Streak</p>
-          <p id="monthStreakStat" class="text-xl sm:text-2xl font-bold tabular-nums text-amber-500 mt-1">0d</p>
-        </div>
-      </div>
+        <div id="monthGrid" class="grid grid-cols-7 gap-1.5"></div>
 
-      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
-        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">
-          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-        </div>
-        <div id="monthHeatmapGrid" class="grid grid-cols-7 gap-1.5"></div>
-        <div class="flex flex-wrap items-center justify-end gap-3 pt-2 text-[11px] text-slate-500 dark:text-slate-400">
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-800"></span>0%</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-sky-200 dark:bg-sky-900/70"></span>1–49%</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#0EA5E9] dark:bg-sky-600"></span>50–99%</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#10B981]"></span>100%</span>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-[#AFDBF5] text-[11px] text-[#1A2C5B]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#F4F9FD] border border-[#AFDBF5]"></span>0%</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#AFDBF5]/65 border border-[#AFDBF5]"></span>1–49%</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0047AB]"></span>50–99%</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#10B981]"></span>100%</span>
         </div>
       </div>
 
-      <!-- Per-Item Consistency Breakdown -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
-        <h3 class="text-sm font-bold text-[#0F172A] dark:text-white">Per-Item Consistency</h3>
-        <div id="monthItemConsistency" class="space-y-3"></div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="app-card rounded-xl p-3 text-center shadow-sm">
+          <p class="text-[11px] font-semibold text-[#1A2C5B]/80">Avg Rate</p>
+          <p id="monthAvgStat" class="text-lg font-extrabold text-[#0B1120] tabular-nums mt-0.5">0%</p>
+        </div>
+        <div class="app-card rounded-xl p-3 text-center shadow-sm">
+          <p class="text-[11px] font-semibold text-[#1A2C5B]/80">Perfect Days</p>
+          <p id="monthPerfectStat" class="text-lg font-extrabold text-[#10B981] tabular-nums mt-0.5">0</p>
+        </div>
+        <div class="app-card rounded-xl p-3 text-center shadow-sm">
+          <p class="text-[11px] font-semibold text-[#1A2C5B]/80">Completed</p>
+          <p id="monthCompletedStat" class="text-lg font-extrabold text-[#0047AB] tabular-nums mt-0.5">0</p>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== YEAR VIEW ==================== -->
+    <!-- ==================== VIEW: YEAR ==================== -->
     <section id="viewYear" class="hidden space-y-4">
-      <div class="glass-card rounded-2xl p-3 flex items-center justify-between shadow-sm">
-        <button type="button" onclick="shiftYear(-1)" aria-label="Previous year" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-        </button>
-        <h2 id="yearLabel" class="text-base font-bold text-[#0F172A] dark:text-white">2026</h2>
-        <button type="button" onclick="shiftYear(1)" aria-label="Next year" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-        </button>
-      </div>
+      <div class="app-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="changeYear(-1)" aria-label="Previous year"
+                  class="p-2 rounded-xl bg-[#0B1120] text-white hover:bg-[#111827] border border-[#0B1120] active:scale-95 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h2 id="yearTitleLabel" class="text-base font-bold text-[#0B1120]">2027 Overview</h2>
+          <button type="button" onclick="changeYear(1)" aria-label="Next year"
+                  class="p-2 rounded-xl bg-[#0B1120] text-white hover:bg-[#111827] border border-[#0B1120] active:scale-95 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="glass-card rounded-2xl p-3.5 text-center shadow-sm">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Days Logged</p>
-          <p id="yearDaysStat" class="text-xl font-bold tabular-nums text-[#0F172A] dark:text-white mt-0.5">0</p>
-        </div>
-        <div class="glass-card rounded-2xl p-3.5 text-center shadow-sm">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Avg Rate</p>
-          <p id="yearAvgStat" class="text-xl font-bold tabular-nums text-[#2563EB] dark:text-[#3B82F6] mt-0.5">0%</p>
-        </div>
-        <div class="glass-card rounded-2xl p-3.5 text-center shadow-sm">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Best Month</p>
-          <p id="yearBestMonthStat" class="text-xl font-bold text-[#10B981] mt-0.5">&mdash;</p>
-        </div>
-        <div class="glass-card rounded-2xl p-3.5 text-center shadow-sm">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tasks Done</p>
-          <p id="yearTasksDoneStat" class="text-xl font-bold tabular-nums text-[#0EA5E9] mt-0.5">0</p>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm">
-        <h3 class="text-sm font-bold text-[#0F172A] dark:text-white mb-3">12-Month Overview</h3>
-        <div id="yearMonthsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-      </div>
-
-      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
-        <h3 class="text-sm font-bold text-[#0F172A] dark:text-white">Category Consistency</h3>
-        <div id="yearCategoryBars" class="space-y-3"></div>
+        <div id="yearGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </div>
     </section>
 
-    <!-- ==================== FOOTER UTILITY BAR ==================== -->
-    <footer class="pt-5 border-t border-blue-200/70 dark:border-slate-800 space-y-3 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex flex-wrap items-center justify-center gap-2">
-        <button type="button" onclick="openTimerModal(300, '5m Focus')"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card text-slate-600 dark:text-slate-300 hover:text-[#2563EB] dark:hover:text-[#3B82F6] font-medium active:scale-95 transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" d="M12 9v4l2 2M9 2h6"/></svg>
-          Timer
+    <!-- ==================== COMPACT FOOTER ==================== -->
+    <footer class="pt-5 border-t border-[#AFDBF5] space-y-2 text-xs text-[#0B1120]">
+      <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5">
+        <button type="button" onclick="exportBackup()" class="font-semibold hover:text-[#0047AB] transition-colors">
+          Backup Data (JSON)
         </button>
-        <button type="button" id="feedbackToggleBtn" onclick="toggleFeedback()" title="Toggle sound & vibration"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card text-slate-600 dark:text-slate-300 hover:text-[#2563EB] dark:hover:text-[#3B82F6] font-medium active:scale-95 transition-all">
-          <svg id="feedbackIconOn" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
-          </svg>
-          <svg id="feedbackIconOff" class="w-3.5 h-3.5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
-          </svg>
-          <span id="feedbackLabel">Sound ON</span>
-        </button>
-        <button type="button" onclick="toggleTheme()" title="Toggle dark/light theme"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card text-slate-600 dark:text-slate-300 hover:text-[#2563EB] dark:hover:text-[#3B82F6] font-medium active:scale-95 transition-all">
-          <svg class="w-3.5 h-3.5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-          <svg class="w-3.5 h-3.5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <span class="dark:hidden">Dark Mode</span>
-          <span class="hidden dark:inline">Light Mode</span>
-        </button>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-        <button type="button" onclick="exportBackup()" class="hover:text-[#2563EB] dark:hover:text-[#3B82F6] font-medium transition-colors">Export JSON</button>
         <span aria-hidden="true">&bull;</span>
-        <button type="button" onclick="triggerImport()" class="hover:text-[#2563EB] dark:hover:text-[#3B82F6] font-medium transition-colors">Import JSON</button>
+        <button type="button" onclick="triggerImport()" class="font-semibold hover:text-[#0047AB] transition-colors">
+          Restore Data (JSON)
+        </button>
         <input type="file" id="importFileInput" accept="application/json" class="hidden" onchange="importBackup(event)" />
         <span aria-hidden="true">&bull;</span>
-        <button type="button" onclick="confirmClearAllData()" class="hover:text-rose-500 font-medium transition-colors">Clear All Data</button>
+        <button type="button" onclick="openClearModal()" class="font-semibold hover:text-rose-600 transition-colors">
+          Clear All Data
+        </button>
       </div>
+      <p class="text-center text-[11px] font-medium text-[#1A2C5B]/75">
+        Made by a procrastinator.
+      </p>
     </footer>
   </main>
 
-  <!-- ==================== ADD / EDIT TASK MODAL ==================== -->
-  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-    <div class="modal-zoom w-full max-w-md glass-card bg-white dark:bg-[#0F1D40] rounded-2xl shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+  <!-- ==================== MODAL: ADD / EDIT ROUTINE ==================== -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0B1120]/65 backdrop-blur-sm">
+    <div class="modal-animate w-full max-w-md bg-white rounded-2xl border border-[#AFDBF5] shadow-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 id="taskModalTitle" class="text-lg font-bold text-[#0F172A] dark:text-white">Add Routine Item</h3>
-          <p id="taskModalDayBadge" class="text-xs font-medium text-[#2563EB] dark:text-sky-300 mt-0.5">Editing Monday's routine</p>
+          <h3 id="taskModalTitle" class="text-lg font-bold text-[#0B1120]">Add Routine</h3>
+          <p id="taskModalDayBadge" class="text-xs font-semibold text-[#0047AB] mt-0.5">Friday</p>
         </div>
-        <button type="button" onclick="closeTaskModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        <button type="button" onclick="closeTaskModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-[#0B1120] hover:bg-[#AFDBF5]/50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <form id="taskForm" onsubmit="saveTask(event)" class="space-y-3.5">
-        <input type="hidden" id="editTaskId" value="" />
+        <input type="hidden" id="editingTaskId" value="" />
 
         <div>
-          <label for="taskTitle" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Title</label>
-          <input type="text" id="taskTitle" required placeholder="e.g., Hydrate & Stretch" class="w-full px-3 py-2 rounded-xl bg-[#F4F7FC] dark:bg-slate-900 border border-blue-200 dark:border-slate-700 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-[#2563EB]" />
+          <label for="taskTitle" class="block text-xs font-bold text-[#0B1120] mb-1">Title *</label>
+          <input type="text" id="taskTitle" required placeholder="e.g., Morning Walk"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F9FD] border border-[#AFDBF5] text-sm text-[#0B1120] focus:outline-none focus:ring-2 focus:ring-[#0B1120]" />
         </div>
 
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="taskTime" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Time</label>
-            <input type="time" id="taskTime" required class="w-full px-2.5 py-2 rounded-xl bg-[#F4F7FC] dark:bg-slate-900 border border-blue-200 dark:border-slate-700 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-[#2563EB]" />
+            <label for="taskNote" class="block text-xs font-bold text-[#0B1120] mb-1">Time / Category</label>
+            <input type="text" id="taskNote" placeholder="e.g., 7:00 AM"
+                   class="w-full px-3 py-2.5 rounded-xl bg-[#F4F9FD] border border-[#AFDBF5] text-sm text-[#0B1120] focus:outline-none focus:ring-2 focus:ring-[#0B1120]" />
           </div>
           <div>
-            <label for="taskDuration" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Duration (min)</label>
-            <input type="number" id="taskDuration" min="1" max="360" placeholder="15" class="w-full px-2.5 py-2 rounded-xl bg-[#F4F7FC] dark:bg-slate-900 border border-blue-200 dark:border-slate-700 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-[#2563EB]" />
-          </div>
-          <div>
-            <label for="taskCategory" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Category</label>
-            <select id="taskCategory" class="w-full px-2.5 py-2 rounded-xl bg-[#F4F7FC] dark:bg-slate-900 border border-blue-200 dark:border-slate-700 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-[#2563EB]">
-              <option value="Health">Health</option>
-              <option value="Fitness">Fitness</option>
-              <option value="Mindfulness">Mindfulness</option>
-              <option value="Personal">Personal</option>
+            <label for="taskWeekdaySelect" class="block text-xs font-bold text-[#0B1120] mb-1">Weekday</label>
+            <select id="taskWeekdaySelect" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F9FD] border border-[#AFDBF5] text-sm text-[#0B1120] focus:outline-none focus:ring-2 focus:ring-[#0B1120]">
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+              <option value="0">Sunday</option>
             </select>
           </div>
         </div>
 
-        <!-- Workout 3-Set Toggle -->
-        <label class="flex items-center gap-2.5 text-sm text-[#0F172A] dark:text-slate-200 cursor-pointer">
-          <input type="checkbox" id="taskIsWorkout" class="il-form-check" />
-          <span>Workout 3-set tracker (S1–S3)</span>
-        </label>
-
-        <!-- Enable Sub-tasks Toggle & Dynamic Rows -->
-        <div class="p-3 rounded-xl bg-[#EFF6FF]/70 dark:bg-slate-900/60 border border-blue-200/70 dark:border-slate-700/80 space-y-2.5">
-          <label class="flex items-center justify-between gap-2.5 text-sm font-medium text-[#0F172A] dark:text-slate-100 cursor-pointer">
-            <span>Enable Sub-tasks</span>
-            <input type="checkbox" id="taskEnableSubTasks" class="il-form-check" onchange="toggleSubTasksField()" />
+        <!-- Enable Sub-tasks Toggle -->
+        <div class="p-3 rounded-xl bg-[#F4F9FD] border border-[#AFDBF5] space-y-2.5">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="text-xs font-bold text-[#0B1120]">Enable Sub-tasks</span>
+            <input type="checkbox" id="enableSubTasksToggle" onchange="toggleSubTasksEditor()" class="w-4 h-4 accent-[#0B1120] rounded cursor-pointer" />
           </label>
-          <div id="subTasksWrap" class="hidden space-y-2 pt-1">
+
+          <div id="subTasksEditorWrap" class="hidden space-y-2 pt-1">
             <div id="subTasksEditorList" class="space-y-2"></div>
             <button type="button" onclick="addSubTaskInputRow('')"
-              class="w-full py-2 rounded-xl border border-dashed border-blue-300 dark:border-slate-600 text-xs font-bold text-[#2563EB] dark:text-sky-300 hover:bg-blue-50 dark:hover:bg-slate-800/80 transition-colors">
+                    class="w-full py-2 rounded-xl border border-dashed border-[#0B1120] text-xs font-bold text-[#0B1120] hover:bg-[#AFDBF5]/40 transition-colors">
               + Add Sub-task
             </button>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">All sub-tasks start unchecked by default each day.</p>
           </div>
         </div>
 
-        <label class="flex items-center gap-2.5 text-sm text-[#0F172A] dark:text-slate-200 cursor-pointer">
-          <input type="checkbox" id="taskApplyAllDays" class="il-form-check" />
-          <span>Apply to all days (Mon–Sun)</span>
+        <label class="flex items-center gap-2 text-xs font-semibold text-[#1A2C5B] cursor-pointer">
+          <input type="checkbox" id="taskApplyAllDays" class="w-4 h-4 accent-[#0B1120] rounded cursor-pointer" />
+          <span>Also add to all days (Mon–Sun)</span>
         </label>
 
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm active:scale-95 transition-all">Save Item</button>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="modalDeleteBtn" onclick="deleteEditingTask()"
+                  class="hidden px-3.5 py-2 rounded-xl text-sm font-bold text-rose-600 hover:bg-rose-50 transition-colors">
+            Delete Routine
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-[#1A2C5B] hover:bg-[#AFDBF5]/50">
+              Cancel
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#0B1120] border border-[#0B1120] text-white hover:bg-[#111827] shadow-sm active:scale-95 transition-all">
+              Save
+            </button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== COPY DAY MODAL ==================== -->
-  <div id="copyDayModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-    <div class="modal-zoom w-full max-w-sm glass-card bg-white dark:bg-[#0F1D40] rounded-2xl shadow-2xl p-5 space-y-4">
-      <div class="flex items-start justify-between">
-        <div>
-          <h3 class="text-lg font-bold text-[#0F172A] dark:text-white">Copy Day</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Copy <span id="copySourceDayName" class="font-bold text-[#2563EB] dark:text-sky-300">Monday</span>'s routine to:
-          </p>
-        </div>
-        <button type="button" onclick="closeCopyDayModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+  <!-- ==================== MODAL: COPY DAY ==================== -->
+  <div id="copyDayModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0B1120]/65 backdrop-blur-sm">
+    <div class="modal-animate w-full max-w-sm bg-white rounded-2xl border border-[#AFDBF5] shadow-2xl p-5 space-y-4">
+      <div>
+        <h3 class="text-lg font-bold text-[#0B1120]">Copy Day</h3>
+        <p class="text-xs text-[#1A2C5B]/80 mt-0.5">Copy <strong id="copySourceDayLabel" class="text-[#0047AB]">Friday</strong>'s routines to:</p>
+      </div>
+      <div id="copyDayCheckboxes" class="grid grid-cols-2 gap-2"></div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeCopyDayModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-[#1A2C5B] hover:bg-[#AFDBF5]/50">Cancel</button>
+        <button type="button" onclick="executeCopyDay()" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#0B1120] border border-[#0B1120] text-white hover:bg-[#111827] active:scale-95 transition-all">
+          Copy
         </button>
       </div>
-      <div id="copyTargetDays" class="grid grid-cols-2 gap-2"></div>
-      <div class="flex items-center justify-end gap-2 pt-1">
-        <button type="button" onclick="closeCopyDayModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800">Cancel</button>
-        <button type="button" onclick="executeCopyDay()" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white active:scale-95">Copy</button>
-      </div>
     </div>
   </div>
 
-  <!-- ==================== CONFIRM MODAL ==================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-    <div class="modal-zoom w-full max-w-sm glass-card bg-white dark:bg-[#0F1D40] rounded-2xl shadow-2xl p-5 space-y-4">
-      <h3 id="confirmTitle" class="text-lg font-bold text-[#0F172A] dark:text-white">Confirm Action</h3>
-      <p id="confirmMessage" class="text-sm text-slate-600 dark:text-slate-300"></p>
-      <div class="flex items-center justify-end gap-2 pt-1">
-        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800">Cancel</button>
-        <button type="button" id="confirmOkBtn" class="px-5 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white active:scale-95">Confirm</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SVG RING TIMER MODAL ==================== -->
-  <div id="timerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="modal-zoom w-full max-w-sm glass-card bg-white dark:bg-[#0F1D40] rounded-3xl shadow-2xl p-6 text-center space-y-5">
+  <!-- ==================== MODAL: SVG RING TIMER ==================== -->
+  <div id="timerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0B1120]/65 backdrop-blur-sm">
+    <div class="modal-animate w-full max-w-sm bg-white rounded-2xl border border-[#AFDBF5] shadow-2xl p-6 space-y-5 text-center">
       <div class="flex items-center justify-between">
-        <span id="timerLabel" class="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-sky-300">5m Focus</span>
-        <button type="button" onclick="closeTimerModal()" aria-label="Close timer" class="p-1.5 rounded-lg text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        <h3 id="timerTitle" class="text-base font-bold text-[#0B1120]">Focus Timer</h3>
+        <button type="button" onclick="closeTimerModal()" aria-label="Close timer" class="p-1.5 rounded-lg text-[#0B1120] hover:bg-[#AFDBF5]/50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div id="timerRingWrap" class="relative w-44 h-44 mx-auto flex items-center justify-center">
+      <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
         <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="8" class="text-blue-100 dark:text-slate-800" />
-          <circle id="timerRingCircle" cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"
-            stroke-dasharray="326.73" stroke-dashoffset="0"
-            class="text-[#2563EB] dark:text-[#0EA5E9] transition-[stroke-dashoffset] duration-300 ease-linear" />
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#AFDBF5" stroke-opacity="0.45" stroke-width="9" />
+          <circle id="timerProgressCircle" cx="60" cy="60" r="52" fill="none" stroke="#0B1120" stroke-width="9"
+                  stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"
+                  class="transition-all duration-300" />
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <span id="timerDisplay" class="text-4xl font-bold tabular-nums text-[#0F172A] dark:text-white">05:00</span>
-          <span id="timerStatus" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Ready</span>
+          <span id="timerDisplay" class="text-3xl font-extrabold tabular-nums text-[#0B1120]">05:00</span>
+          <span id="timerStatusText" class="text-[11px] font-semibold text-[#0047AB] mt-0.5">Ready</span>
         </div>
       </div>
 
-      <!-- Presets: 5m, 10m, 20m, 30m -->
       <div class="grid grid-cols-4 gap-2">
-        <button type="button" onclick="setTimerPreset(300, '5m Focus')" class="py-1.5 rounded-full text-xs font-bold bg-[#EFF6FF] dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-500/20 text-[#2563EB] dark:text-sky-200 active:scale-95">5m</button>
-        <button type="button" onclick="setTimerPreset(600, '10m Focus')" class="py-1.5 rounded-full text-xs font-bold bg-[#EFF6FF] dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-500/20 text-[#2563EB] dark:text-sky-200 active:scale-95">10m</button>
-        <button type="button" onclick="setTimerPreset(1200, '20m Focus')" class="py-1.5 rounded-full text-xs font-bold bg-[#EFF6FF] dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-500/20 text-[#2563EB] dark:text-sky-200 active:scale-95">20m</button>
-        <button type="button" onclick="setTimerPreset(1800, '30m Focus')" class="py-1.5 rounded-full text-xs font-bold bg-[#EFF6FF] dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-500/20 text-[#2563EB] dark:text-sky-200 active:scale-95">30m</button>
+        <button type="button" onclick="setTimerPreset(300, '5m Focus')" class="py-1.5 rounded-xl text-xs font-bold bg-[#AFDBF5]/55 text-[#0B1120] hover:bg-[#AFDBF5] border border-transparent hover:border-[#0B1120]">5m</button>
+        <button type="button" onclick="setTimerPreset(600, '10m Focus')" class="py-1.5 rounded-xl text-xs font-bold bg-[#AFDBF5]/55 text-[#0B1120] hover:bg-[#AFDBF5] border border-transparent hover:border-[#0B1120]">10m</button>
+        <button type="button" onclick="setTimerPreset(1200, '20m Focus')" class="py-1.5 rounded-xl text-xs font-bold bg-[#AFDBF5]/55 text-[#0B1120] hover:bg-[#AFDBF5] border border-transparent hover:border-[#0B1120]">20m</button>
+        <button type="button" onclick="setTimerPreset(1800, '30m Focus')" class="py-1.5 rounded-xl text-xs font-bold bg-[#AFDBF5]/55 text-[#0B1120] hover:bg-[#AFDBF5] border border-transparent hover:border-[#0B1120]">30m</button>
       </div>
 
       <div class="flex items-center justify-center gap-3">
-        <button type="button" id="timerStartPauseBtn" onclick="toggleTimerStartPause()"
-          class="px-7 py-2.5 rounded-2xl text-sm font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm active:scale-95 transition-all">Start</button>
+        <button type="button" id="timerStartPauseBtn" onclick="toggleTimer()"
+                class="px-6 py-2.5 rounded-xl text-sm font-bold bg-[#0B1120] border border-[#0B1120] text-white hover:bg-[#111827] active:scale-95 transition-all">
+          Start
+        </button>
         <button type="button" onclick="resetTimer()"
-          class="px-5 py-2.5 rounded-2xl text-sm font-medium bg-[#EFF6FF] dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 text-[#0F172A] dark:text-slate-200 active:scale-95 transition-all">Reset</button>
+                class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#F4F9FD] border border-[#0B1120] text-[#0B1120] hover:bg-[#AFDBF5]/60 active:scale-95 transition-all">
+          Reset
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-    <div id="toastMsg" class="px-4 py-2.5 rounded-full bg-[#071029] dark:bg-white text-white dark:text-[#071029] text-xs font-bold shadow-xl whitespace-nowrap">Saved</div>
+  <!-- ==================== MODAL: CLEAR ALL DATA ==================== -->
+  <div id="clearModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0B1120]/65 backdrop-blur-sm">
+    <div class="modal-animate w-full max-w-sm bg-white rounded-2xl border border-[#AFDBF5] shadow-2xl p-6 space-y-4 text-center">
+      <h3 class="text-lg font-bold text-[#0B1120]">Clear All Data?</h3>
+      <p class="text-xs text-[#1A2C5B]/80">This permanently deletes all saved routines and logs on this device.</p>
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button type="button" onclick="closeClearModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-[#1A2C5B] hover:bg-[#AFDBF5]/50">Cancel</button>
+        <button type="button" onclick="confirmClearAllData()" class="px-5 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 active:scale-95">Clear All</button>
+      </div>
+    </div>
   </div>
+
+  <!-- ==================== EXIT STANDBY SCREEN ==================== -->
+  <div id="exitScreen" class="fixed inset-0 z-[70] hidden flex-col items-center justify-center p-6 bg-[#F4F9FD] text-center space-y-4">
+    <div class="w-16 h-16 rounded-2xl bg-[#0B1120] flex items-center justify-center shadow-md">
+      <svg viewBox="0 0 64 64" class="w-12 h-12">
+        <circle cx="32" cy="32" r="18" fill="#AFDBF5" />
+        <ellipse cx="26" cy="26" rx="5" ry="4" fill="#0047AB" opacity="0.35" />
+      </svg>
+    </div>
+    <h2 class="text-xl font-extrabold text-[#0B1120]">Incredible Life Closed</h2>
+    <p class="text-sm text-[#1A2C5B]/80 max-w-xs">Your routines and progress are safely saved on this device.</p>
+    <button type="button" onclick="reopenApp()" class="px-6 py-2.5 rounded-xl bg-[#0B1120] text-white text-sm font-bold hover:bg-[#111827] active:scale-95 transition-all">
+      Reopen App
+    </button>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2 rounded-full bg-[#0B1120] text-white text-xs font-semibold shadow-xl border border-[#374151]"></div>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     (function () {
       'use strict';
 
-      // ---------- Constants ----------
-      const STORAGE_KEY = 'il_tracker_v2';
-      const THEME_KEY = 'il_tracker_theme_v1';
-      const FEEDBACK_KEY = 'il_tracker_feedback_v1';
-      const CATEGORIES = ['Health', 'Fitness', 'Mindfulness', 'Personal'];
+      // ---------- CONSTANTS (FRESH STORAGE KEY: ZERO STARTER EXAMPLES) ----------
+      const STORAGE_KEY = 'il_tracker_v3';
       const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
       const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const MON_FIRST_ORDER = [1, 2, 3, 4, 5, 6, 0];
-      const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-      const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const RING_CIRCUMFERENCE = 2 * Math.PI * 52;
-
-      // 3 Pre-loaded Starter Examples (Morning before 9 AM & Evening after 8 PM; NO shop/work items)
-      const STARTER_EXAMPLES = [
-        {
-          id: 'ex_hydrate',
-          time: '06:00',
-          duration: 10,
-          title: 'Hydrate & Stretch',
-          category: 'Health',
-          subTasksEnabled: true,
-          subTasks: ['Drink 500ml water', 'Neck & shoulder rolls', 'Hamstring stretch'],
-          isWorkout: false,
-          expanded: true
-        },
-        {
-          id: 'ex_workout',
-          time: '06:30',
-          duration: 30,
-          title: 'Bodyweight Workout',
-          category: 'Fitness',
-          subTasksEnabled: true,
-          subTasks: ['Push-ups (3 sets)', 'Bodyweight squats (3 sets)', 'Plank hold (60s)'],
-          isWorkout: true,
-          expanded: true
-        },
-        {
-          id: 'ex_reflect',
-          time: '21:15',
-          duration: 20,
-          title: 'Read & Reflect',
-          category: 'Mindfulness',
-          subTasksEnabled: true,
-          subTasks: ['Read 10 pages', "Review tomorrow's top 3", 'Deep breathing (2 min)'],
-          isWorkout: false,
-          expanded: true
-        }
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
       ];
+      const SKIP_REASONS = ['Travel', 'Urgent work', 'Functions / Events', 'Rest / Recovery', 'Other'];
 
-      // Unique Windows Spotlight-Style Daily Cover Photography (0=Sun..6=Sat)
-      const DAY_COVERS = {
-        0: {
-          subtitle: 'Golden Dusk Ridge \u2022 Quiet Reflection',
-          bg: 'from-blue-950 via-blue-800 to-amber-500',
-          img: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1400&q=80'
-        },
-        1: {
-          subtitle: 'Misty Alpine Peaks \u2022 Fresh Start',
-          bg: 'from-blue-800 via-blue-600 to-sky-500',
-          img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80'
-        },
-        2: {
-          subtitle: 'Emerald Lake \u2022 Clear Focus',
-          bg: 'from-sky-800 via-blue-700 to-indigo-700',
-          img: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1400&q=80'
-        },
-        3: {
-          subtitle: 'Ocean Horizon \u2022 Steady Flow',
-          bg: 'from-blue-900 via-sky-700 to-cyan-600',
-          img: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1400&q=80'
-        },
-        4: {
-          subtitle: 'Sunlit Forest \u2022 Deep Rhythm',
-          bg: 'from-slate-900 via-blue-900 to-sky-700',
-          img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=80'
-        },
-        5: {
-          subtitle: 'Coastal Sunrise \u2022 Strong Finish',
-          bg: 'from-indigo-900 via-blue-700 to-amber-500',
-          img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80'
-        },
-        6: {
-          subtitle: 'Calm Valley Mist \u2022 Recharge',
-          bg: 'from-sky-700 via-blue-600 to-blue-900',
-          img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1400&q=80'
-        }
-      };
+      // ---------- STATE ----------
+      function getEmptyState() {
+        return {
+          schedules: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] },
+          logs: {}
+        };
+      }
 
-      // ---------- State ----------
-      const state = {
-        schedules: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] },
-        logs: {},
-        activeTab: 'today',
-        selectedDate: formatDateKey(new Date()),
-        selectedMonth: new Date().getMonth(),
-        selectedYear: new Date().getFullYear(),
-        viewYear: new Date().getFullYear(),
-        feedbackEnabled: true
-      };
+      let state = loadState();
+      let activeTab = 'today';
+      let selectedDate = new Date();
+      let activeWeekday = selectedDate.getDay();
+      let viewMonth = selectedDate.getMonth();
+      let viewYear = selectedDate.getFullYear();
+      let openSkipMenuTaskId = null;
+      let expandedSubTaskIds = {};
 
-      let audioCtx = null;
-      let timerTotal = 300;
-      let timerRemaining = 300;
+      // Timer state
+      let timerTotalSec = 300;
+      let timerRemainingSec = 300;
       let timerInterval = null;
-      let confirmCallback = null;
-      let toastTimeout = null;
+      const TIMER_CIRCUMFERENCE = 326.73;
 
-      // ---------- Utilities ----------
-      function clone(obj) {
-        return JSON.parse(JSON.stringify(obj));
+      // ---------- AUDIO & HAPTICS ----------
+      function vibrate(ms) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms);
+        } catch (err) { /* safe no-op */ }
       }
 
-      function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      function playTick(high) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(high ? 880 : 620, ctx.currentTime);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.13);
+        } catch (err) { /* audio unsupported */ }
       }
 
-      function formatDateKey(dateObj) {
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach(function (freq, idx) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.48);
+          });
+        } catch (err) { /* audio unsupported */ }
+      }
+
+      // ---------- STORAGE HELPERS ----------
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getEmptyState();
+          const parsed = JSON.parse(raw);
+          const base = getEmptyState();
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.schedules && typeof parsed.schedules === 'object') {
+              for (let d = 0; d < 7; d++) {
+                base.schedules[d] = Array.isArray(parsed.schedules[d]) ? parsed.schedules[d] : [];
+              }
+            }
+            if (parsed.logs && typeof parsed.logs === 'object') {
+              base.logs = parsed.logs;
+            }
+          }
+          return base;
+        } catch (err) {
+          return getEmptyState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Storage full or unavailable');
+        }
+      }
+
+      function dateKey(dateObj) {
         const y = dateObj.getFullYear();
         const m = String(dateObj.getMonth() + 1).padStart(2, '0');
         const d = String(dateObj.getDate()).padStart(2, '0');
         return `${y}-${m}-${d}`;
       }
 
-      function parseDateKey(key) {
-        const parts = String(key).split('-').map(Number);
-        return new Date(parts[0], parts[1] - 1, parts[2]);
+      function formatDisplayDate(dateObj) {
+        return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       }
 
-      function getWeekdayFromDateKey(key) {
-        return parseDateKey(key).getDay();
-      }
-
-      function formatTime12h(time24) {
-        if (!time24 || !time24.includes(':')) return time24 || '';
-        const parts = time24.split(':');
-        let h = parseInt(parts[0], 10);
-        const suffix = h >= 12 ? 'PM' : 'AM';
-        h = h % 12 || 12;
-        return `${h}:${parts[1]} ${suffix}`;
-      }
-
-      function generateId(prefix) {
+      function makeId(prefix) {
         return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       }
 
-      function sortTasks(tasks) {
-        return tasks.sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
       }
 
-      function createDefaultSchedules() {
-        const s = {};
-        for (let d = 0; d <= 6; d++) {
-          s[d] = clone(STARTER_EXAMPLES);
+      function getTaskLog(dKey, taskId) {
+        if (!state.logs[dKey]) state.logs[dKey] = {};
+        if (!state.logs[dKey][taskId]) {
+          state.logs[dKey][taskId] = { done: false, subs: {}, skipped: false, skipReason: '' };
         }
-        return s;
+        if (!state.logs[dKey][taskId].subs) state.logs[dKey][taskId].subs = {};
+        return state.logs[dKey][taskId];
       }
 
-      function createEmptySchedules() {
-        return { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
-      }
+      // ---------- STREAK & STATS ----------
+      function getDayCompletion(dateObj) {
+        const wd = dateObj.getDay();
+        const tasks = state.schedules[wd] || [];
+        if (tasks.length === 0) return { total: 0, done: 0, skipped: 0, pct: 0, hasTasks: false };
 
-      function getDayLog(dateKey) {
-        if (!state.logs[dateKey] || typeof state.logs[dateKey] !== 'object') {
-          state.logs[dateKey] = { completedIds: [], workoutSets: {}, subTaskChecks: {} };
+        const dKey = dateKey(dateObj);
+        const dayLog = state.logs[dKey] || {};
+        let done = 0;
+        let skipped = 0;
+
+        for (let i = 0; i < tasks.length; i++) {
+          const entry = dayLog[tasks[i].id];
+          if (entry && entry.done) done++;
+          else if (entry && entry.skipped) skipped++;
         }
-        if (!Array.isArray(state.logs[dateKey].completedIds)) {
-          state.logs[dateKey].completedIds = [];
-        }
-        if (!state.logs[dateKey].workoutSets || typeof state.logs[dateKey].workoutSets !== 'object') {
-          state.logs[dateKey].workoutSets = {};
-        }
-        if (!state.logs[dateKey].subTaskChecks || typeof state.logs[dateKey].subTaskChecks !== 'object') {
-          state.logs[dateKey].subTaskChecks = {};
-        }
-        return state.logs[dateKey];
+
+        const effectiveTotal = Math.max(0, tasks.length - skipped);
+        const pct = effectiveTotal > 0 ? Math.round((done / effectiveTotal) * 100) : (skipped === tasks.length ? 100 : 0);
+        return { total: tasks.length, done, skipped, pct, hasTasks: true };
       }
 
-      function getTaskSubTasks(task) {
-        if (!task || !task.subTasksEnabled || !Array.isArray(task.subTasks)) return [];
-        return task.subTasks.map(s => String(s || '').trim()).filter(Boolean);
-      }
+      function computeStreak() {
+        let streak = 0;
+        const cursor = new Date();
+        cursor.setHours(0, 0, 0, 0);
 
-      function getSubTaskStates(dayLog, task) {
-        const list = getTaskSubTasks(task);
-        const saved = Array.isArray(dayLog.subTaskChecks[task.id]) ? dayLog.subTaskChecks[task.id] : [];
-        // Always default unchecked (false) for any missing sub-task index
-        return list.map((_, idx) => Boolean(saved[idx]));
-      }
-
-      function getDayStats(dateKey) {
-        const wd = getWeekdayFromDateKey(dateKey);
-        const tasks = Array.isArray(state.schedules[wd]) ? state.schedules[wd] : [];
-        const total = tasks.length;
-        const log = state.logs[dateKey];
-        if (!log || total === 0) {
-          return { done: 0, total, pct: 0, logged: false };
-        }
-        const validIds = new Set(tasks.map(t => t.id));
-        const done = (log.completedIds || []).filter(id => validIds.has(id)).length;
-        const pct = Math.round((done / total) * 100);
-        const logged = done > 0 || Object.keys(log.workoutSets || {}).length > 0;
-        return { done, total, pct, logged };
-      }
-
-      // ---------- Tactile Feedback Engine (Web Audio API + Haptics) ----------
-      function getAudioContext() {
-        if (!state.feedbackEnabled) return null;
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return null;
-            audioCtx = new Ctx();
+        for (let i = 0; i < 365; i++) {
+          const stats = getDayCompletion(cursor);
+          if (!stats.hasTasks) {
+            if (i === 0) {
+              cursor.setDate(cursor.getDate() - 1);
+              continue;
+            }
+            break;
           }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-          return audioCtx;
-        } catch (e) {
-          return null;
+          if (stats.pct === 100) streak++;
+          else if (i > 0) break;
+          cursor.setDate(cursor.getDate() - 1);
         }
+        return streak;
       }
 
-      function playTone(freq, duration, type, gainVal, delay, endFreq) {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime + (delay || 0);
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type || 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(gainVal || 0.06, now + 0.012);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + duration + 0.02);
-        } catch (e) {}
-      }
+      // ---------- RENDERING ----------
+      function renderHeroBanner() {
+        const wd = activeTab === 'today' ? activeWeekday : selectedDate.getDay();
+        document.getElementById('heroDayName').textContent = WEEKDAY_NAMES[wd];
+        document.getElementById('heroDateBadge').textContent = formatDisplayDate(selectedDate);
+        document.getElementById('streakCount').textContent = String(computeStreak());
 
-      function vibrate(pattern) {
-        if (!state.feedbackEnabled) return;
-        try {
-          if (navigator && typeof navigator.vibrate === 'function') {
-            navigator.vibrate(pattern);
-          }
-        } catch (e) {}
-      }
-
-      function feedbackTap() { playTone(620, 0.035, 'sine', 0.03, 0, 480); vibrate(10); }
-      function feedbackPop() { playTone(520, 0.075, 'triangle', 0.07, 0, 780); vibrate(12); }
-      function feedbackUncheck() { playTone(340, 0.06, 'sine', 0.04, 0, 230); }
-      function feedbackTaskDone() {
-        playTone(523.25, 0.14, 'sine', 0.08, 0);
-        playTone(659.25, 0.2, 'sine', 0.08, 0.08);
-        vibrate([15, 35, 15]);
-      }
-      function feedbackDayComplete() {
-        playTone(523.25, 0.2, 'sine', 0.085, 0);
-        playTone(659.25, 0.22, 'sine', 0.085, 0.09);
-        playTone(783.99, 0.3, 'sine', 0.095, 0.18);
-        vibrate([20, 40, 20, 40, 40]);
-      }
-      function feedbackSave() {
-        playTone(440, 0.08, 'sine', 0.06, 0);
-        playTone(587.33, 0.14, 'sine', 0.07, 0.06);
-        vibrate([12, 24, 12]);
-      }
-      function feedbackDelete() { playTone(185, 0.09, 'triangle', 0.07, 0, 120); vibrate(28); }
-      function feedbackTick() { playTone(880, 0.05, 'sine', 0.05, 0, 660); vibrate(10); }
-      function playTimerCompleteChime() {
-        playTone(523.25, 0.35, 'sine', 0.09, 0);
-        playTone(659.25, 0.35, 'sine', 0.09, 0.12);
-        playTone(783.99, 0.5, 'sine', 0.1, 0.24);
-        vibrate([15, 40, 15]);
-      }
-
-      // ---------- Interactive Moon Parallax ----------
-      const moonTarget = { x: 0, y: 0 };
-      const moonCurrent = { x: 0, y: 0 };
-
-      function initMoonParallax() {
-        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced) return;
-
-        const updateTarget = (cx, cy) => {
-          const nx = (cx / Math.max(window.innerWidth, 1)) - 0.5;
-          const ny = (cy / Math.max(window.innerHeight, 1)) - 0.5;
-          moonTarget.x = nx * -28;
-          moonTarget.y = ny * -20;
-        };
-
-        window.addEventListener('mousemove', (e) => updateTarget(e.clientX, e.clientY), { passive: true });
-        window.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches[0]) updateTarget(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-
-        function animateMoon() {
-          moonCurrent.x += (moonTarget.x - moonCurrent.x) * 0.055;
-          moonCurrent.y += (moonTarget.y - moonCurrent.y) * 0.055;
-          const el = document.getElementById('moonParallaxWrap');
-          if (el) {
-            el.style.transform = `translate3d(${moonCurrent.x.toFixed(2)}px, ${moonCurrent.y.toFixed(2)}px, 0)`;
-          }
-          requestAnimationFrame(animateMoon);
-        }
-        requestAnimationFrame(animateMoon);
+        const stats = getDayCompletion(selectedDate);
+        document.getElementById('heroDoneBadge').textContent = `${stats.pct}% Done`;
+        updateMoonBrightness(stats.pct);
       }
 
       function updateMoonBrightness(pct) {
         const glow = document.getElementById('realMoonGlow');
         const svg = document.getElementById('realMoonSvg');
-        const brightness = 0.92 + (pct / 100) * 0.25;
-        if (glow) glow.style.opacity = (0.28 + (pct / 100) * 0.72).toFixed(2);
-        if (svg) svg.style.filter = `brightness(${brightness.toFixed(2)})`;
+        if (glow) glow.style.opacity = (0.18 + (pct / 100) * 0.28).toFixed(2);
+        if (svg) svg.style.filter = `brightness(${(0.96 + (pct / 100) * 0.14).toFixed(2)})`;
       }
 
-      // ---------- Persistence ----------
-      function loadState() {
-        let shouldSeed = false;
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              const hasAnyTasks = parsed.schedules && Object.values(parsed.schedules).some(arr => Array.isArray(arr) && arr.length > 0);
-              if (hasAnyTasks) {
-                state.schedules = parsed.schedules;
-                state.logs = (parsed.logs && typeof parsed.logs === 'object') ? parsed.logs : {};
-              } else {
-                state.schedules = createDefaultSchedules();
-                state.logs = (parsed.logs && typeof parsed.logs === 'object') ? parsed.logs : {};
-                shouldSeed = true;
-              }
-            } else {
-              state.schedules = createDefaultSchedules();
-              state.logs = {};
-              shouldSeed = true;
-            }
-          } else {
-            state.schedules = createDefaultSchedules();
-            state.logs = {};
-            shouldSeed = true;
-          }
-        } catch (e) {
-          state.schedules = createDefaultSchedules();
-          state.logs = {};
-          shouldSeed = true;
+      function renderToday() {
+        const dKey = dateKey(selectedDate);
+        const todayWd = new Date().getDay();
+
+        // Weekday selector pills (Mon–Sun) with crisp obsidian active state
+        document.getElementById('weekdayPills').innerHTML = MON_FIRST_ORDER.map(function (dayIdx) {
+          const isActive = dayIdx === activeWeekday;
+          const isToday = dayIdx === todayWd;
+          return `<button type="button" onclick="selectWeekday(${dayIdx})"
+            class="relative py-2 rounded-lg text-xs font-bold transition-all active:scale-95 ${
+              isActive
+                ? 'bg-[#0B1120] text-white border border-[#0B1120] shadow-sm'
+                : 'bg-white border border-[#AFDBF5] text-[#1A2C5B] hover:border-[#0B1120] hover:bg-[#AFDBF5]/40'
+            } ${isToday && !isActive ? 'ring-1 ring-[#0B1120]' : ''}">
+            ${WEEKDAY_SHORT[dayIdx]}
+            ${isToday ? `<span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${isActive ? 'bg-[#AFDBF5]' : 'bg-[#0B1120]'}"></span>` : ''}
+          </button>`;
+        }).join('');
+
+        // Upgraded Progress Card
+        const tasks = state.schedules[activeWeekday] || [];
+        const dayLog = state.logs[dKey] || {};
+        let doneCount = 0;
+        let skippedCount = 0;
+
+        for (let i = 0; i < tasks.length; i++) {
+          const entry = dayLog[tasks[i].id];
+          if (entry && entry.done) doneCount++;
+          else if (entry && entry.skipped) skippedCount++;
         }
 
-        for (let d = 0; d <= 6; d++) {
-          if (!Array.isArray(state.schedules[d])) state.schedules[d] = [];
-          sortTasks(state.schedules[d]);
-        }
+        const effectiveTotal = Math.max(0, tasks.length - skippedCount);
+        const pct = effectiveTotal > 0 ? Math.round((doneCount / effectiveTotal) * 100) : (tasks.length > 0 && skippedCount === tasks.length ? 100 : 0);
 
-        if (shouldSeed) saveState();
+        const pctBadge = document.getElementById('progressPctBadge');
+        const barEl = document.getElementById('progressBar');
+        const skippedLabel = document.getElementById('progressSkippedLabel');
+        const milestone100 = document.getElementById('milestone100Label');
 
-        try {
-          const fb = localStorage.getItem(FEEDBACK_KEY);
-          state.feedbackEnabled = fb === null ? true : fb === 'true';
-        } catch (e) {
-          state.feedbackEnabled = true;
-        }
-        updateFeedbackUI();
-      }
+        pctBadge.textContent = `${pct}%`;
+        document.getElementById('progressLabel').textContent = `${doneCount} of ${tasks.length} done`;
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            schedules: state.schedules,
-            logs: state.logs
-          }));
-        } catch (e) {
-          showToast('Storage quota reached');
-        }
-      }
-
-      // ---------- Theme & Sound Controls ----------
-      function loadTheme() {
-        try {
-          const saved = localStorage.getItem(THEME_KEY);
-          document.documentElement.classList.toggle('dark', saved === 'dark');
-        } catch (e) {
-          document.documentElement.classList.remove('dark');
-        }
-      }
-
-      window.toggleTheme = function () {
-        const isDark = document.documentElement.classList.toggle('dark');
-        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
-        feedbackTap();
-      };
-
-      window.toggleFeedback = function () {
-        state.feedbackEnabled = !state.feedbackEnabled;
-        try { localStorage.setItem(FEEDBACK_KEY, String(state.feedbackEnabled)); } catch (e) {}
-        updateFeedbackUI();
-        if (state.feedbackEnabled) {
-          feedbackTap();
-          showToast('Sound & vibration ON');
+        if (skippedCount > 0) {
+          skippedLabel.textContent = `${skippedCount} skipped`;
+          skippedLabel.classList.remove('hidden');
         } else {
-          showToast('Sound & vibration muted');
+          skippedLabel.classList.add('hidden');
         }
-      };
 
-      function updateFeedbackUI() {
-        const onIcon = document.getElementById('feedbackIconOn');
-        const offIcon = document.getElementById('feedbackIconOff');
-        const label = document.getElementById('feedbackLabel');
-        if (onIcon) onIcon.classList.toggle('hidden', !state.feedbackEnabled);
-        if (offIcon) offIcon.classList.toggle('hidden', state.feedbackEnabled);
-        if (label) label.textContent = state.feedbackEnabled ? 'Sound ON' : 'Muted';
-      }
-
-      // ---------- Toast ----------
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        const msgEl = document.getElementById('toastMsg');
-        if (!el || !msgEl) return;
-        msgEl.textContent = msg;
-        el.classList.remove('opacity-0', 'translate-y-3');
-        el.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          el.classList.add('opacity-0', 'translate-y-3');
-          el.classList.remove('opacity-100', 'translate-y-0');
-        }, 2200);
-      }
-
-      // ---------- Streak ----------
-      function calculateCurrentStreak() {
-        let streak = 0;
-        const d = new Date();
-        for (let i = 0; i < 365; i++) {
-          const st = getDayStats(formatDateKey(d));
-          if (st.total > 0 && st.pct === 100) streak++;
-          else if (i > 0) break;
-          d.setDate(d.getDate() - 1);
+        barEl.style.width = `${pct}%`;
+        if (pct === 100 && tasks.length > 0) {
+          barEl.style.backgroundImage = 'linear-gradient(90deg, #10B981 0%, #059669 100%)';
+          pctBadge.className = 'px-2.5 py-1 rounded-lg bg-[#10B981] text-white text-xs font-extrabold tabular-nums shadow-sm';
+          milestone100.className = 'text-[#10B981] font-extrabold';
+        } else {
+          barEl.style.backgroundImage = 'linear-gradient(90deg, #0047AB 0%, #1A2C5B 60%, #0B1120 100%)';
+          pctBadge.className = 'px-2.5 py-1 rounded-lg bg-[#0B1120] text-white text-xs font-extrabold tabular-nums shadow-sm';
+          milestone100.className = '';
         }
-        return streak;
+
+        // Simple Empty State or Routine Cards
+        const container = document.getElementById('tasksContainer');
+        if (tasks.length === 0) {
+          container.innerHTML = `<div class="app-card rounded-2xl py-10 px-6 text-center space-y-3 shadow-sm">
+            <div class="w-11 h-11 mx-auto rounded-full bg-[#AFDBF5]/45 flex items-center justify-center text-[#0B1120]" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+            </div>
+            <p class="text-sm font-bold text-[#0B1120]">No routines for ${WEEKDAY_NAMES[activeWeekday]} yet</p>
+            <button type="button" onclick="openTaskModal()"
+                    class="px-5 py-2 rounded-lg text-xs font-bold bg-[#0B1120] border border-[#0B1120] hover:bg-[#111827] text-white shadow-sm active:scale-95 transition-all">
+              + Add Routine
+            </button>
+          </div>`;
+          return;
+        }
+
+        container.innerHTML = tasks.map(function (task) {
+          const entry = dayLog[task.id] || { done: false, subs: {}, skipped: false, skipReason: '' };
+          const subs = Array.isArray(task.subTasks) ? task.subTasks : [];
+          let subDone = 0;
+          for (let i = 0; i < subs.length; i++) {
+            if (entry.subs && entry.subs[subs[i].id]) subDone++;
+          }
+
+          const checkSvg = `<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          const subCheckSvg = `<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+
+          const isExpanded = !!expandedSubTaskIds[task.id];
+          const isSkipOpen = openSkipMenuTaskId === task.id;
+
+          const skipMenuHtml = isSkipOpen
+            ? `<div class="mt-3 p-2.5 rounded-xl bg-[#F4F9FD] border border-[#AFDBF5] space-y-1.5">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-[#0B1120]">Select reason</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${SKIP_REASONS.map(function (reason) {
+                    return `<button type="button" onclick="applySkip('${task.id}', '${escapeHtml(reason)}')"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-[#AFDBF5] text-[#0B1120] hover:bg-[#0B1120] hover:border-[#0B1120] hover:text-white transition-colors">
+                      ${escapeHtml(reason)}
+                    </button>`;
+                  }).join('')}
+                </div>
+              </div>`
+            : '';
+
+          const subTasksHtml = subs.length > 0 && isExpanded
+            ? `<div class="mt-3 pl-9 space-y-2 border-t border-[#AFDBF5]/60 pt-3">
+                ${subs.map(function (st) {
+                  const stChecked = !!(entry.subs && entry.subs[st.id]);
+                  return `<div class="flex items-center gap-2.5">
+                    <button type="button" onclick="toggleSubTask('${task.id}', '${st.id}')" aria-label="Toggle sub-task ${escapeHtml(st.title)}"
+                            class="il-sub-checkbox ${stChecked ? 'checked' : ''}">
+                      ${stChecked ? subCheckSvg : ''}
+                    </button>
+                    <span class="text-xs font-medium ${stChecked ? 'line-through text-[#1A2C5B]/50' : 'text-[#0B1120]'}">${escapeHtml(st.title)}</span>
+                  </div>`;
+                }).join('')}
+              </div>`
+            : '';
+
+          return `<div class="app-card rounded-2xl p-4 shadow-sm transition-all ${entry.skipped ? 'opacity-70' : ''}">
+            <div class="flex items-start gap-3">
+              <button type="button" onclick="toggleTask('${task.id}')" aria-label="Toggle ${escapeHtml(task.title)}"
+                      class="il-checkbox mt-0.5 ${entry.done ? 'checked' : ''}">
+                ${entry.done ? checkSvg : ''}
+              </button>
+
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm sm:text-[15px] font-bold ${entry.done ? 'line-through text-[#1A2C5B]/45' : 'text-[#0B1120]'}">${escapeHtml(task.title)}</h3>
+                  ${entry.skipped ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F59E0B]/15 text-[#B45309] border border-[#F59E0B]/40">Skipped: ${escapeHtml(entry.skipReason)}</span>` : ''}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  ${task.note ? `<span class="text-[11px] font-medium text-[#0047AB]">${escapeHtml(task.note)}</span>` : ''}
+                  ${subs.length > 0 ? `<button type="button" onclick="toggleExpandSubTasks('${task.id}')"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0B1120]/10 text-[#0B1120] hover:bg-[#0B1120] hover:text-white transition-colors tabular-nums">
+                    ${subDone}/${subs.length}
+                    <svg class="w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </button>` : ''}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="${entry.skipped ? `clearSkip('${task.id}')` : `toggleSkipMenu('${task.id}')`}"
+                        class="px-2 py-1 rounded-lg text-[11px] font-semibold ${entry.skipped ? 'bg-[#0B1120] text-white' : 'text-[#0047AB] hover:bg-[#AFDBF5]/50 hover:text-[#0B1120]'} transition-colors">
+                  ${entry.skipped ? 'Unskip' : 'Skip'}
+                </button>
+                <button type="button" onclick="openTaskModal('${task.id}')" title="Edit" aria-label="Edit routine"
+                        class="px-2 py-1 rounded-lg text-[11px] font-semibold text-[#0B1120]/75 hover:bg-[#AFDBF5]/50 hover:text-[#0B1120] transition-colors">
+                  Edit
+                </button>
+              </div>
+            </div>
+            ${skipMenuHtml}
+            ${subTasksHtml}
+          </div>`;
+        }).join('');
       }
 
-      function updateStreakBadge() {
-        const el = document.getElementById('streakCount');
-        if (el) el.textContent = String(calculateCurrentStreak());
+      function renderMonth() {
+        document.getElementById('monthTitleLabel').textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const startOffset = (firstDay.getDay() + 6) % 7;
+
+        let html = '';
+        for (let i = 0; i < startOffset; i++) html += `<div class="h-10"></div>`;
+
+        let sumPct = 0, countedDays = 0, perfectDays = 0, totalDone = 0;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const stats = getDayCompletion(new Date(viewYear, viewMonth, d));
+          if (stats.hasTasks) {
+            sumPct += stats.pct;
+            countedDays++;
+            if (stats.pct === 100) perfectDays++;
+            totalDone += stats.done;
+          }
+
+          let cellBg = 'bg-[#F4F9FD] border-[#AFDBF5] text-[#1A2C5B]';
+          if (stats.hasTasks && stats.pct === 100) cellBg = 'bg-[#10B981] border-[#10B981] text-white';
+          else if (stats.hasTasks && stats.pct >= 50) cellBg = 'bg-[#0047AB] border-[#0047AB] text-white';
+          else if (stats.hasTasks && stats.pct > 0) cellBg = 'bg-[#AFDBF5]/65 border-[#AFDBF5] text-[#0B1120]';
+
+          html += `<button type="button" onclick="jumpToDate(${viewYear}, ${viewMonth}, ${d})"
+            class="h-10 rounded-xl border text-xs font-bold tabular-nums transition-transform active:scale-95 ${cellBg}">
+            ${d}
+          </button>`;
+        }
+
+        document.getElementById('monthGrid').innerHTML = html;
+        document.getElementById('monthAvgStat').textContent = `${countedDays > 0 ? Math.round(sumPct / countedDays) : 0}%`;
+        document.getElementById('monthPerfectStat').textContent = String(perfectDays);
+        document.getElementById('monthCompletedStat').textContent = String(totalDone);
       }
 
-      // ---------- Tabs ----------
+      function renderYear() {
+        document.getElementById('yearTitleLabel').textContent = `${viewYear} Overview`;
+        let html = '';
+
+        for (let m = 0; m < 12; m++) {
+          const daysInMonth = new Date(viewYear, m + 1, 0).getDate();
+          let sumPct = 0, activeDays = 0, doneTotal = 0;
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const stats = getDayCompletion(new Date(viewYear, m, d));
+            if (stats.hasTasks) {
+              sumPct += stats.pct;
+              activeDays++;
+              doneTotal += stats.done;
+            }
+          }
+
+          const avg = activeDays > 0 ? Math.round(sumPct / activeDays) : 0;
+          html += `<button type="button" onclick="openMonthFromYear(${m})"
+            class="text-left p-3 rounded-xl bg-[#F4F9FD] border border-[#AFDBF5] hover:border-[#0B1120] transition-all active:scale-95">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-[#0B1120]">${MONTH_NAMES[m].slice(0, 3)}</span>
+              <span class="text-xs font-extrabold tabular-nums text-[#0047AB]">${avg}%</span>
+            </div>
+            <div class="w-full h-2 bg-[#E0F2FE] border border-[#AFDBF5] rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width: ${avg}%; background-image: linear-gradient(90deg, #0047AB 0%, #0B1120 100%);"></div>
+            </div>
+            <p class="text-[10px] font-medium text-[#1A2C5B]/75 mt-1.5">${doneTotal} completed</p>
+          </button>`;
+        }
+
+        document.getElementById('yearGrid').innerHTML = html;
+      }
+
+      function renderAll() {
+        renderHeroBanner();
+        if (activeTab === 'today') renderToday();
+        else if (activeTab === 'month') renderMonth();
+        else if (activeTab === 'year') renderYear();
+      }
+
+      // ---------- NAVIGATION ----------
       window.switchTab = function (tab) {
-        state.activeTab = tab;
-        feedbackTap();
-
+        activeTab = tab;
         document.getElementById('viewToday').classList.toggle('hidden', tab !== 'today');
         document.getElementById('viewMonth').classList.toggle('hidden', tab !== 'month');
         document.getElementById('viewYear').classList.toggle('hidden', tab !== 'year');
 
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          const active = btn.getAttribute('data-tab') === tab;
-          btn.className = active
-            ? 'tab-btn py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white shadow-sm transition-all active:scale-95'
-            : 'tab-btn py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#2563EB] dark:hover:text-white transition-all active:scale-95';
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const isActive = btn.getAttribute('data-tab') === tab;
+          btn.className = isActive
+            ? 'tab-btn py-1.5 rounded-lg text-sm font-bold bg-[#0B1120] text-white border border-[#0B1120] shadow-sm transition-all active:scale-95'
+            : 'tab-btn py-1.5 rounded-lg text-sm font-semibold text-[#1A2C5B] hover:bg-[#AFDBF5]/55 transition-all active:scale-95';
         });
 
-        if (tab === 'today') renderToday();
-        if (tab === 'month') renderMonth();
-        if (tab === 'year') renderYear();
+        try { history.pushState({ tab: tab }, '', '#' + tab); } catch (err) { /* safe */ }
+        renderAll();
       };
 
-      // ---------- Weekday Selector ----------
-      window.selectWeekday = function (targetDay) {
-        const current = parseDateKey(state.selectedDate);
-        current.setDate(current.getDate() + (targetDay - current.getDay()));
-        state.selectedDate = formatDateKey(current);
-        feedbackTap();
+      window.addEventListener('popstate', function () {
+        selectedDate = new Date();
+        activeWeekday = selectedDate.getDay();
+        activeTab = 'today';
+        document.getElementById('viewToday').classList.remove('hidden');
+        document.getElementById('viewMonth').classList.add('hidden');
+        document.getElementById('viewYear').classList.add('hidden');
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const isActive = btn.getAttribute('data-tab') === 'today';
+          btn.className = isActive
+            ? 'tab-btn py-1.5 rounded-lg text-sm font-bold bg-[#0B1120] text-white border border-[#0B1120] shadow-sm transition-all active:scale-95'
+            : 'tab-btn py-1.5 rounded-lg text-sm font-semibold text-[#1A2C5B] hover:bg-[#AFDBF5]/55 transition-all active:scale-95';
+        });
+        renderAll();
+      });
+
+      window.selectWeekday = function (wd) {
+        activeWeekday = wd;
+        openSkipMenuTaskId = null;
+        renderAll();
+      };
+
+      window.changeMonth = function (delta) {
+        viewMonth += delta;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        else if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderMonth();
+      };
+
+      window.changeYear = function (delta) {
+        viewYear += delta;
+        renderYear();
+      };
+
+      window.jumpToDate = function (y, m, d) {
+        selectedDate = new Date(y, m, d);
+        activeWeekday = selectedDate.getDay();
+        switchTab('today');
+      };
+
+      window.openMonthFromYear = function (m) {
+        viewMonth = m;
+        switchTab('month');
+      };
+
+      // ---------- TASK & SUB-TASK TWO-WAY SYNC ----------
+      window.toggleExpandSubTasks = function (taskId) {
+        expandedSubTaskIds[taskId] = !expandedSubTaskIds[taskId];
         renderToday();
       };
 
-      function getCategoryBadgeClasses(cat) {
-        if (cat === 'Health') return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300';
-        if (cat === 'Fitness') return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300';
-        if (cat === 'Mindfulness') return 'bg-purple-50 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300';
-        return 'bg-blue-50 text-[#2563EB] dark:bg-blue-500/15 dark:text-sky-300';
-      }
-
-      // ---------- Render Today View ----------
-      function renderToday() {
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        const todayWd = new Date().getDay();
-        document.getElementById('activeWeekdayLabel').textContent = WEEKDAY_NAMES[wd];
-
-        // Weekday pill bar highlighting today and selected weekday
-        document.getElementById('weekdayPills').innerHTML = MON_FIRST_ORDER.map(dayIdx => {
-          const isActive = dayIdx === wd;
-          const isTodayPill = dayIdx === todayWd;
-          return `<button type="button" onclick="selectWeekday(${dayIdx})"
-            class="relative py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 ${
-              isActive
-                ? 'bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white shadow-sm'
-                : 'bg-[#EFF6FF] dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-slate-700'
-            } ${isTodayPill && !isActive ? 'ring-1 ring-[#2563EB]/60 dark:ring-[#0EA5E9]/60' : ''}">
-            ${WEEKDAY_SHORT[dayIdx]}
-            ${isTodayPill ? `<span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${isActive ? 'bg-white' : 'bg-[#2563EB] dark:bg-[#0EA5E9]'}"></span>` : ''}
-          </button>`;
-        }).join('');
-
-        // Progress & Moon Brightness
-        const stats = getDayStats(state.selectedDate);
-        document.getElementById('progressCountLabel').textContent = `${stats.done} of ${stats.total} completed`;
-        document.getElementById('progressPercent').textContent = `${stats.pct}%`;
-        const bar = document.getElementById('progressBar');
-        bar.style.width = `${stats.pct}%`;
-        bar.classList.toggle('progress-shimmer', stats.total > 0 && stats.pct === 100);
-        updateMoonBrightness(stats.pct);
-        updateStreakBadge();
-
-        // Blended Daily Cover Banner
-        const coverEl = document.getElementById('dayCoverBanner');
-        const coverImg = document.getElementById('heroCoverImg');
-        const cover = DAY_COVERS[wd] || DAY_COVERS[1];
-        const formattedDate = parseDateKey(state.selectedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-        if (coverEl) {
-          coverEl.className = `relative h-44 sm:h-52 rounded-3xl overflow-hidden shadow-lg border border-blue-200/70 dark:border-blue-400/25 bg-gradient-to-br ${cover.bg}`;
-        }
-        if (coverImg) {
-          coverImg.style.display = '';
-          coverImg.src = cover.img;
-          coverImg.alt = `${WEEKDAY_NAMES[wd]} landscape`;
-        }
-        document.getElementById('heroDateBadge').textContent = formattedDate;
-        document.getElementById('heroDoneBadge').textContent = `${stats.pct}% Done`;
-        document.getElementById('heroDayName').textContent = WEEKDAY_NAMES[wd];
-        document.getElementById('heroSubtitle').textContent = cover.subtitle;
-
-        const isToday = state.selectedDate === formatDateKey(new Date());
-        document.getElementById('progressSubtitle').textContent = isToday ? "Today's progress" : `${WEEKDAY_NAMES[wd]}'s progress`;
-
-        // Timeline Cards
-        const container = document.getElementById('timelineContainer');
-        const tasks = sortTasks(state.schedules[wd] || []);
-        const dayLog = getDayLog(state.selectedDate);
-
-        if (tasks.length === 0) {
-          container.innerHTML = `
-            <div class="glass-card rounded-2xl p-8 text-center space-y-4 shadow-sm card-enter">
-              <div class="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-[#0EA5E9] flex items-center justify-center mx-auto">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-              </div>
-              <div class="space-y-1">
-                <h3 class="text-base font-bold text-[#0F172A] dark:text-white">No routine items for ${WEEKDAY_NAMES[wd]}</h3>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tap the button below to add your first routine item.</p>
-              </div>
-              <button type="button" onclick="openTaskModal()"
-                class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm active:scale-95 transition-all">
-                + Add Routine Item
-              </button>
-            </div>`;
-          return;
-        }
-
-        container.innerHTML = tasks.map(task => {
-          const isCompleted = dayLog.completedIds.includes(task.id);
-          const isWorkout = Boolean(task.isWorkout);
-          const subTasks = getTaskSubTasks(task);
-          const hasSubTasks = subTasks.length > 0;
-          const subStates = hasSubTasks ? getSubTaskStates(dayLog, task) : [];
-          const subDoneCount = subStates.filter(Boolean).length;
-          const isCollapsible = isWorkout || hasSubTasks;
-          const isExpanded = isCollapsible && task.expanded !== false;
-
-          let detailsHtml = '';
-          if (isCollapsible) {
-            let subTasksHtml = '';
-            if (hasSubTasks) {
-              subTasksHtml = `
-                <div class="space-y-1.5 ${isWorkout ? 'mb-3' : ''}">
-                  ${subTasks.map((label, idx) => {
-                    const checked = subStates[idx];
-                    return `
-                      <button type="button" onclick="toggleSubTask('${escapeHtml(task.id)}', ${idx})"
-                        aria-pressed="${checked ? 'true' : 'false'}"
-                        class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition-all active:scale-[0.99] hover:bg-blue-50/80 dark:hover:bg-slate-800/70">
-                        <span class="il-sub-checkbox ${checked ? 'checked check-pop' : ''}">
-                          ${checked ? '<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                        </span>
-                        <span class="text-xs sm:text-[13px] font-medium ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-[#0F172A] dark:text-slate-200'}">${escapeHtml(label)}</span>
-                      </button>`;
-                  }).join('')}
-                </div>`;
-            }
-
-            let workoutHtml = '';
-            if (isWorkout) {
-              const sets = Array.isArray(dayLog.workoutSets[task.id])
-                ? dayLog.workoutSets[task.id]
-                : [false, false, false];
-              workoutHtml = `
-                <div class="flex flex-wrap items-center justify-between gap-3 ${hasSubTasks ? 'pt-2.5 border-t border-blue-100/80 dark:border-slate-800' : ''}">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Sets</span>
-                    ${sets.map((done, idx) => `
-                      <button type="button" onclick="toggleSet('${escapeHtml(task.id)}', ${idx})"
-                        class="px-3.5 py-1.5 rounded-full text-xs font-bold tabular-nums border transition-all active:scale-90 ${
-                          done
-                            ? 'bg-[#10B981] text-white border-[#10B981] shadow-sm check-pop'
-                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-blue-200 dark:border-slate-700 hover:border-[#2563EB]'
-                        }">S${idx + 1}</button>
-                    `).join('')}
-                  </div>
-                </div>`;
-            }
-
-            detailsHtml = `
-              <div class="accordion-content ${isExpanded ? 'expanded' : ''}">
-                <div class="accordion-inner">
-                  <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-blue-100 dark:border-slate-800">
-                    ${subTasksHtml}
-                    ${workoutHtml}
-                  </div>
-                </div>
-              </div>`;
-          }
-
-          const durationSec = task.duration ? Math.max(60, parseInt(task.duration, 10) * 60) : 0;
-
-          return `
-            <div class="task-card card-enter glass-card rounded-2xl shadow-sm transition-all ${
-              isCompleted ? 'border-emerald-300/80 dark:border-emerald-500/40' : ''
-            }">
-              <div class="p-4 sm:px-5 flex items-start gap-3.5">
-                <!-- High-Contrast 24x24px Parent Checkbox -->
-                <button type="button" onclick="toggleTask('${escapeHtml(task.id)}')" aria-label="Toggle complete"
-                  aria-pressed="${isCompleted ? 'true' : 'false'}"
-                  class="il-checkbox mt-0.5 active:scale-90 ${isCompleted ? 'checked check-pop ring-pulse' : ''}">
-                  ${isCompleted ? '<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                </button>
-
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0 ${isCollapsible ? 'cursor-pointer' : ''}" ${isCollapsible ? `onclick="toggleExpand('${escapeHtml(task.id)}')"` : ''}>
-                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span class="text-xs font-bold tabular-nums ${isCompleted ? 'text-[#10B981]' : 'text-[#2563EB] dark:text-[#0EA5E9]'}">${formatTime12h(task.time)}</span>
-                        ${task.duration ? `<span class="text-[11px] font-medium text-slate-400 dark:text-slate-400">${escapeHtml(task.duration)} min</span>` : ''}
-                        <h3 class="text-sm sm:text-[15px] font-bold ${isCompleted ? 'line-through text-slate-400 dark:text-slate-500' : 'text-[#0F172A] dark:text-white'}">${escapeHtml(task.title)}</h3>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${getCategoryBadgeClasses(task.category)}">${escapeHtml(task.category)}</span>
-                        ${hasSubTasks ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums ${subDoneCount === subTasks.length ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300 border border-sky-200/70 dark:border-sky-400/25'}">${subDoneCount}/${subTasks.length}</span>` : ''}
-                      </div>
-                    </div>
-
-                    <div class="flex items-center gap-0.5 shrink-0">
-                      ${task.duration ? `
-                        <button type="button" onclick="openTimerModal(${durationSec}, '${escapeHtml(task.title)} (${escapeHtml(task.duration)}m)')" title="Play timer" aria-label="Play timer"
-                          class="p-1.5 rounded-lg text-[#2563EB] dark:text-[#0EA5E9] hover:bg-blue-50 dark:hover:bg-slate-800 active:scale-90">
-                          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        </button>` : ''}
-                      ${isCollapsible ? `
-                        <button type="button" onclick="toggleExpand('${escapeHtml(task.id)}')" title="Toggle details" aria-label="Toggle details" class="p-1.5 rounded-lg text-slate-400 hover:text-[#2563EB] dark:hover:text-white hover:bg-blue-50 dark:hover:bg-slate-800">
-                          <svg class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                        </button>` : ''}
-                      <div class="task-actions flex items-center gap-0.5">
-                        <button type="button" onclick="openTaskModal('${escapeHtml(task.id)}')" title="Edit item" aria-label="Edit item"
-                          class="p-1.5 rounded-lg text-slate-400 hover:text-[#2563EB] dark:hover:text-[#0EA5E9] hover:bg-blue-50 dark:hover:bg-slate-800 active:scale-90">
-                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                        </button>
-                        <button type="button" onclick="requestDeleteTask('${escapeHtml(task.id)}')" title="Delete item" aria-label="Delete item"
-                          class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 active:scale-90">
-                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              ${detailsHtml}
-            </div>`;
-        }).join('');
-      }
-
-      // ---------- Two-Way Sync Task & Sub-task Toggling ----------
       window.toggleTask = function (taskId) {
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        const task = (state.schedules[wd] || []).find(t => t.id === taskId);
-        const subTasks = getTaskSubTasks(task);
-        const log = getDayLog(state.selectedDate);
-        const idx = log.completedIds.indexOf(taskId);
-
-        if (idx >= 0) {
-          log.completedIds.splice(idx, 1);
-          if (subTasks.length > 0) {
-            log.subTaskChecks[taskId] = subTasks.map(() => false);
-          }
-          feedbackUncheck();
-        } else {
-          log.completedIds.push(taskId);
-          if (subTasks.length > 0) {
-            log.subTaskChecks[taskId] = subTasks.map(() => true);
-          }
-          const stats = getDayStats(state.selectedDate);
-          if (stats.total > 0 && stats.pct === 100) {
-            feedbackDayComplete();
-            showToast('100% Complete! Incredible Day!');
-          } else {
-            feedbackTaskDone();
-          }
-        }
-        saveState();
-        renderToday();
-      };
-
-      window.toggleSubTask = function (taskId, subIdx) {
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        const task = (state.schedules[wd] || []).find(t => t.id === taskId);
-        const subTasks = getTaskSubTasks(task);
-        if (!task || subTasks.length === 0) return;
-
-        const log = getDayLog(state.selectedDate);
-        const states = getSubTaskStates(log, task);
-        const nowDone = !states[subIdx];
-        states[subIdx] = nowDone;
-        log.subTaskChecks[taskId] = states;
-
-        if (nowDone) feedbackPop(); else feedbackUncheck();
-
-        const allDone = states.every(Boolean);
-        if (allDone && !log.completedIds.includes(taskId)) {
-          log.completedIds.push(taskId);
-          const stats = getDayStats(state.selectedDate);
-          if (stats.total > 0 && stats.pct === 100) {
-            feedbackDayComplete();
-            showToast('100% Complete! Incredible Day!');
-          } else {
-            feedbackTaskDone();
-          }
-        } else if (!allDone && log.completedIds.includes(taskId)) {
-          log.completedIds = log.completedIds.filter(id => id !== taskId);
-        }
-
-        saveState();
-        renderToday();
-      };
-
-      window.toggleExpand = function (taskId) {
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        const task = (state.schedules[wd] || []).find(t => t.id === taskId);
+        const dKey = dateKey(selectedDate);
+        const task = (state.schedules[activeWeekday] || []).find(function (t) { return t.id === taskId; });
         if (!task) return;
-        task.expanded = task.expanded === false;
-        feedbackTap();
-        saveState();
-        renderToday();
-      };
 
-      window.toggleSet = function (taskId, setIdx) {
-        const log = getDayLog(state.selectedDate);
-        if (!Array.isArray(log.workoutSets[taskId])) {
-          log.workoutSets[taskId] = [false, false, false];
+        const entry = getTaskLog(dKey, taskId);
+        const nextDone = !entry.done;
+        entry.done = nextDone;
+        if (nextDone) {
+          entry.skipped = false;
+          entry.skipReason = '';
+          vibrate(18);
         }
-        const nowDone = !log.workoutSets[taskId][setIdx];
-        log.workoutSets[taskId][setIdx] = nowDone;
-        if (nowDone) feedbackPop(); else feedbackUncheck();
+
+        const subs = Array.isArray(task.subTasks) ? task.subTasks : [];
+        for (let i = 0; i < subs.length; i++) entry.subs[subs[i].id] = nextDone;
+
         saveState();
+        renderAll();
+      };
+
+      window.toggleSubTask = function (taskId, subId) {
+        const dKey = dateKey(selectedDate);
+        const task = (state.schedules[activeWeekday] || []).find(function (t) { return t.id === taskId; });
+        if (!task) return;
+
+        const entry = getTaskLog(dKey, taskId);
+        entry.subs[subId] = !entry.subs[subId];
+
+        const subs = Array.isArray(task.subTasks) ? task.subTasks : [];
+        const allDone = subs.length > 0 && subs.every(function (s) { return !!entry.subs[s.id]; });
+        entry.done = allDone;
+        if (allDone) {
+          entry.skipped = false;
+          entry.skipReason = '';
+          vibrate(18);
+        }
+
+        saveState();
+        renderAll();
+      };
+
+      // ---------- SKIP WITH REASON ----------
+      window.toggleSkipMenu = function (taskId) {
+        openSkipMenuTaskId = openSkipMenuTaskId === taskId ? null : taskId;
         renderToday();
       };
 
-      // ---------- Sub-tasks Editor Helpers ----------
-      window.toggleSubTasksField = function () {
-        const enabled = document.getElementById('taskEnableSubTasks').checked;
-        document.getElementById('subTasksWrap').classList.toggle('hidden', !enabled);
-        if (enabled && document.querySelectorAll('.subtask-editor-input').length === 0) {
+      window.applySkip = function (taskId, reason) {
+        const dKey = dateKey(selectedDate);
+        const entry = getTaskLog(dKey, taskId);
+        entry.skipped = true;
+        entry.skipReason = reason;
+        entry.done = false;
+        openSkipMenuTaskId = null;
+        saveState();
+        renderAll();
+        showToast(`Skipped (${reason})`);
+      };
+
+      window.clearSkip = function (taskId) {
+        const dKey = dateKey(selectedDate);
+        const entry = getTaskLog(dKey, taskId);
+        entry.skipped = false;
+        entry.skipReason = '';
+        saveState();
+        renderAll();
+        showToast('Skip removed');
+      };
+
+      // ---------- ADD / EDIT / DELETE ROUTINE MODAL ----------
+      window.toggleSubTasksEditor = function () {
+        const checked = document.getElementById('enableSubTasksToggle').checked;
+        document.getElementById('subTasksEditorWrap').classList.toggle('hidden', !checked);
+        if (checked && document.getElementById('subTasksEditorList').children.length === 0) {
           addSubTaskInputRow('');
         }
       };
@@ -1572,61 +1206,49 @@
       window.addSubTaskInputRow = function (value) {
         const list = document.getElementById('subTasksEditorList');
         const row = document.createElement('div');
-        row.className = 'flex items-center gap-2 subtask-editor-row';
-        row.innerHTML = `
-          <input type="text" value="${escapeHtml(value || '')}" placeholder="e.g., Drink 500ml water"
-            class="subtask-editor-input flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-blue-200 dark:border-slate-700 text-xs sm:text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-[#0EA5E9]" />
-          <button type="button" onclick="removeSubTaskInputRow(this)" aria-label="Remove sub-task"
-            class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors">
+        row.className = 'flex items-center gap-2';
+        row.innerHTML = `<input type="text" value="${escapeHtml(value)}" placeholder="Sub-task title"
+            class="subtask-input flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#AFDBF5] text-xs text-[#0B1120] focus:outline-none focus:ring-2 focus:ring-[#0B1120]" />
+          <button type="button" onclick="this.parentElement.remove()" aria-label="Remove sub-task"
+                  class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>`;
         list.appendChild(row);
       };
 
-      window.removeSubTaskInputRow = function (btn) {
-        const row = btn.closest('.subtask-editor-row');
-        if (row) row.remove();
-        feedbackTap();
-      };
-
-      // ---------- Add / Edit Modal ----------
       window.openTaskModal = function (taskId) {
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        document.getElementById('taskModalDayBadge').textContent = `Editing ${WEEKDAY_NAMES[wd]}'s routine`;
-        document.getElementById('taskApplyAllDays').checked = false;
+        const modal = document.getElementById('taskModal');
+        document.getElementById('taskForm').reset();
+        document.getElementById('editingTaskId').value = '';
         document.getElementById('subTasksEditorList').innerHTML = '';
+        document.getElementById('enableSubTasksToggle').checked = false;
+        document.getElementById('subTasksEditorWrap').classList.add('hidden');
+        document.getElementById('taskWeekdaySelect').value = String(activeWeekday);
+        document.getElementById('taskModalDayBadge').textContent = WEEKDAY_NAMES[activeWeekday];
+        document.getElementById('modalDeleteBtn').classList.add('hidden');
 
         if (taskId) {
-          const task = (state.schedules[wd] || []).find(t => t.id === taskId);
-          if (!task) return;
-          document.getElementById('taskModalTitle').textContent = 'Edit Routine Item';
-          document.getElementById('editTaskId').value = task.id;
-          document.getElementById('taskTitle').value = task.title || '';
-          document.getElementById('taskTime').value = task.time || '06:00';
-          document.getElementById('taskDuration').value = task.duration || '';
-          document.getElementById('taskCategory').value = CATEGORIES.includes(task.category) ? task.category : 'Health';
-          document.getElementById('taskIsWorkout').checked = Boolean(task.isWorkout);
-          const subTasks = getTaskSubTasks(task);
-          const hasSub = Boolean(task.subTasksEnabled && subTasks.length > 0);
-          document.getElementById('taskEnableSubTasks').checked = hasSub;
-          document.getElementById('subTasksWrap').classList.toggle('hidden', !hasSub);
-          subTasks.forEach(item => addSubTaskInputRow(item));
+          const task = (state.schedules[activeWeekday] || []).find(function (t) { return t.id === taskId; });
+          if (task) {
+            document.getElementById('taskModalTitle').textContent = 'Edit Routine';
+            document.getElementById('editingTaskId').value = task.id;
+            document.getElementById('taskTitle').value = task.title || '';
+            document.getElementById('taskNote').value = task.note || '';
+            document.getElementById('modalDeleteBtn').classList.remove('hidden');
+
+            const subs = Array.isArray(task.subTasks) ? task.subTasks : [];
+            if (subs.length > 0) {
+              document.getElementById('enableSubTasksToggle').checked = true;
+              document.getElementById('subTasksEditorWrap').classList.remove('hidden');
+              subs.forEach(function (st) { addSubTaskInputRow(st.title); });
+            }
+          }
         } else {
-          document.getElementById('taskModalTitle').textContent = 'Add Routine Item';
-          document.getElementById('editTaskId').value = '';
-          document.getElementById('taskTitle').value = '';
-          document.getElementById('taskTime').value = '06:00';
-          document.getElementById('taskDuration').value = '15';
-          document.getElementById('taskCategory').value = 'Health';
-          document.getElementById('taskIsWorkout').checked = false;
-          document.getElementById('taskEnableSubTasks').checked = false;
-          document.getElementById('subTasksWrap').classList.add('hidden');
+          document.getElementById('taskModalTitle').textContent = 'Add Routine';
         }
 
-        const modal = document.getElementById('taskModal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        feedbackTap();
       };
 
       window.closeTaskModal = function () {
@@ -1637,122 +1259,85 @@
 
       window.saveTask = function (e) {
         e.preventDefault();
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        const editId = document.getElementById('editTaskId').value;
         const title = document.getElementById('taskTitle').value.trim();
-        const time = document.getElementById('taskTime').value;
-        const durationRaw = document.getElementById('taskDuration').value.trim();
-        const duration = durationRaw ? Math.max(1, parseInt(durationRaw, 10) || 15) : null;
-        const category = document.getElementById('taskCategory').value;
-        const isWorkout = document.getElementById('taskIsWorkout').checked;
-        const subTasksEnabled = document.getElementById('taskEnableSubTasks').checked;
-        const subTasks = subTasksEnabled
-          ? Array.from(document.querySelectorAll('.subtask-editor-input')).map(inp => inp.value.trim()).filter(Boolean)
-          : [];
-        const applyAll = document.getElementById('taskApplyAllDays').checked;
         if (!title) return;
 
-        const targetDays = applyAll ? [0, 1, 2, 3, 4, 5, 6] : [wd];
-        const newId = editId || generateId('t');
+        const editingId = document.getElementById('editingTaskId').value;
+        const note = document.getElementById('taskNote').value.trim();
+        const chosenWeekday = parseInt(document.getElementById('taskWeekdaySelect').value, 10);
+        const applyAll = document.getElementById('taskApplyAllDays').checked;
 
-        targetDays.forEach(d => {
-          if (!Array.isArray(state.schedules[d])) state.schedules[d] = [];
-          const list = state.schedules[d];
-          const existingIdx = editId ? list.findIndex(t => t.id === editId) : -1;
-          const payload = {
-            id: newId,
-            time,
-            duration,
-            title,
-            category,
-            subTasksEnabled: Boolean(subTasksEnabled && subTasks.length > 0),
-            subTasks,
-            isWorkout,
-            expanded: true
-          };
-          if (existingIdx >= 0) {
-            list[existingIdx] = Object.assign({}, list[existingIdx], payload);
-          } else {
-            list.push(payload);
+        const enableSubs = document.getElementById('enableSubTasksToggle').checked;
+        const subTasks = [];
+        if (enableSubs) {
+          document.querySelectorAll('.subtask-input').forEach(function (inp) {
+            const val = inp.value.trim();
+            if (val) subTasks.push({ id: makeId('sub'), title: val });
+          });
+        }
+
+        if (editingId) {
+          const sourceList = state.schedules[activeWeekday] || [];
+          const idx = sourceList.findIndex(function (t) { return t.id === editingId; });
+          if (idx !== -1) {
+            const updatedTask = { id: editingId, title, note, subTasks };
+            if (chosenWeekday !== activeWeekday) {
+              sourceList.splice(idx, 1);
+              state.schedules[chosenWeekday].push(updatedTask);
+            } else {
+              sourceList[idx] = updatedTask;
+            }
           }
-          sortTasks(list);
-        });
+        } else {
+          const targetDays = applyAll ? [0, 1, 2, 3, 4, 5, 6] : [chosenWeekday];
+          targetDays.forEach(function (wd) {
+            state.schedules[wd].push({
+              id: makeId('task'),
+              title,
+              note,
+              subTasks: subTasks.map(function (st) { return { id: makeId('sub'), title: st.title }; })
+            });
+          });
+        }
 
         saveState();
         closeTaskModal();
-        feedbackSave();
-        showToast(editId ? 'Item updated' : 'Item added');
-        renderToday();
+        renderAll();
+        showToast(editingId ? 'Routine updated' : 'Routine added');
       };
 
-      // ---------- Delete & Clear Confirmations ----------
-      window.requestDeleteTask = function (taskId) {
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        const task = (state.schedules[wd] || []).find(t => t.id === taskId);
-        if (!task) return;
-        openConfirmModal(
-          'Delete Routine Item',
-          `Remove "${task.title}" from ${WEEKDAY_NAMES[wd]}s? Other weekdays remain unchanged.`,
-          () => {
-            state.schedules[wd] = (state.schedules[wd] || []).filter(t => t.id !== taskId);
-            saveState();
-            feedbackDelete();
-            showToast(`Removed from ${WEEKDAY_NAMES[wd]}`);
-            renderToday();
-          }
-        );
+      window.deleteEditingTask = function () {
+        const editingId = document.getElementById('editingTaskId').value;
+        if (editingId) {
+          deleteTask(editingId);
+          closeTaskModal();
+        }
       };
 
-      window.confirmClearAllData = function () {
-        openConfirmModal(
-          'Clear All Data',
-          'This will permanently delete all weekday routines and completion history from this browser.',
-          () => {
-            state.schedules = createEmptySchedules();
-            state.logs = {};
-            saveState();
-            feedbackDelete();
-            showToast('All data cleared');
-            switchTab(state.activeTab);
-          }
-        );
+      window.deleteTask = function (taskId) {
+        state.schedules[activeWeekday] = (state.schedules[activeWeekday] || []).filter(function (t) {
+          return t.id !== taskId;
+        });
+        saveState();
+        renderAll();
+        showToast('Routine deleted');
       };
 
-      function openConfirmModal(title, message, onConfirm) {
-        document.getElementById('confirmTitle').textContent = title;
-        document.getElementById('confirmMessage').textContent = message;
-        confirmCallback = onConfirm;
-        document.getElementById('confirmOkBtn').onclick = function () {
-          const fn = confirmCallback;
-          closeConfirmModal();
-          if (typeof fn === 'function') fn();
-        };
-        const modal = document.getElementById('confirmModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        feedbackTap();
-      }
-
-      window.closeConfirmModal = function () {
-        const modal = document.getElementById('confirmModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        confirmCallback = null;
-      };
-
-      // ---------- Copy Day Modal ----------
+      // ---------- COPY DAY ----------
       window.openCopyDayModal = function () {
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        document.getElementById('copySourceDayName').textContent = WEEKDAY_NAMES[wd];
-        document.getElementById('copyTargetDays').innerHTML = MON_FIRST_ORDER.filter(d => d !== wd).map(d => `
-          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#F4F7FC] dark:bg-slate-900 border border-blue-200/70 dark:border-slate-700 cursor-pointer text-sm">
-            <input type="checkbox" class="copy-day-cb il-form-check" value="${d}" />
+        document.getElementById('copySourceDayLabel').textContent = WEEKDAY_NAMES[activeWeekday];
+        document.getElementById('copyDayCheckboxes').innerHTML = MON_FIRST_ORDER.filter(function (d) {
+          return d !== activeWeekday;
+        }).map(function (d) {
+          return `<label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#F4F9FD] border border-[#AFDBF5] text-xs font-bold text-[#0B1120] cursor-pointer">
+            <input type="checkbox" value="${d}" class="copy-day-check w-4 h-4 accent-[#0B1120] rounded" />
             <span>${WEEKDAY_NAMES[d]}</span>
-          </label>`).join('');
+          </label>`;
+        }).join('');
+
         const modal = document.getElementById('copyDayModal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        feedbackTap();
       };
 
       window.closeCopyDayModal = function () {
@@ -1762,288 +1347,122 @@
       };
 
       window.executeCopyDay = function () {
-        const wd = getWeekdayFromDateKey(state.selectedDate);
-        const sourceTasks = state.schedules[wd] || [];
-        const selected = Array.from(document.querySelectorAll('.copy-day-cb:checked')).map(cb => parseInt(cb.value, 10));
-        if (selected.length === 0) {
+        const source = state.schedules[activeWeekday] || [];
+        const checked = Array.from(document.querySelectorAll('.copy-day-check:checked')).map(function (el) {
+          return parseInt(el.value, 10);
+        });
+        if (checked.length === 0) {
           showToast('Select at least one day');
           return;
         }
-        selected.forEach(d => { state.schedules[d] = clone(sourceTasks); });
+
+        checked.forEach(function (targetDay) {
+          state.schedules[targetDay] = source.map(function (t) {
+            return {
+              id: makeId('task'),
+              title: t.title,
+              note: t.note || '',
+              subTasks: (t.subTasks || []).map(function (s) { return { id: makeId('sub'), title: s.title }; })
+            };
+          });
+        });
+
         saveState();
         closeCopyDayModal();
-        feedbackSave();
-        showToast(`Copied to ${selected.length} day${selected.length > 1 ? 's' : ''}`);
+        showToast(`Copied to ${checked.length} day(s)`);
       };
 
-      // ---------- SVG Ring Timer ----------
-      function updateTimerUI() {
-        const mins = Math.floor(Math.max(0, timerRemaining) / 60);
-        const secs = Math.max(0, timerRemaining) % 60;
-        document.getElementById('timerDisplay').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-        const progress = timerTotal > 0 ? (timerTotal - timerRemaining) / timerTotal : 0;
-        document.getElementById('timerRingCircle').style.strokeDashoffset = String(RING_CIRCUMFERENCE * progress);
+      // ---------- SVG RING TIMER ----------
+      function updateTimerDisplay() {
+        const mins = Math.floor(timerRemainingSec / 60);
+        const secs = timerRemainingSec % 60;
+        document.getElementById('timerDisplay').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        const fraction = timerTotalSec > 0 ? timerRemainingSec / timerTotalSec : 0;
+        document.getElementById('timerProgressCircle').style.strokeDashoffset =
+          String(TIMER_CIRCUMFERENCE * (1 - fraction));
       }
 
       window.openTimerModal = function (seconds, label) {
-        setTimerPreset(seconds || 300, label || '5m Focus');
+        if (seconds) setTimerPreset(seconds, label || 'Focus Timer');
         const modal = document.getElementById('timerModal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        feedbackTap();
       };
 
       window.closeTimerModal = function () {
-        pauseTimer();
         const modal = document.getElementById('timerModal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       };
 
       window.setTimerPreset = function (seconds, label) {
-        pauseTimer();
-        timerTotal = seconds;
-        timerRemaining = seconds;
-        document.getElementById('timerLabel').textContent = label;
-        document.getElementById('timerStatus').textContent = 'Ready';
-        document.getElementById('timerRingWrap').classList.remove('timer-done-bounce');
-        updateTimerUI();
-        feedbackTap();
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        timerTotalSec = seconds;
+        timerRemainingSec = seconds;
+        document.getElementById('timerTitle').textContent = label || 'Focus Timer';
+        document.getElementById('timerStartPauseBtn').textContent = 'Start';
+        document.getElementById('timerStatusText').textContent = 'Ready';
+        updateTimerDisplay();
       };
 
-      window.toggleTimerStartPause = function () {
-        if (timerInterval) {
-          pauseTimer();
-          feedbackTap();
-        } else {
-          if (timerRemaining <= 0) timerRemaining = timerTotal;
-          document.getElementById('timerStatus').textContent = 'Running';
-          document.getElementById('timerStartPauseBtn').textContent = 'Pause';
-          document.getElementById('timerRingWrap').classList.remove('timer-done-bounce');
-          feedbackTap();
-          timerInterval = setInterval(() => {
-            timerRemaining--;
-            updateTimerUI();
-            if (timerRemaining > 0 && timerRemaining <= 3) feedbackTick();
-            if (timerRemaining <= 0) {
-              pauseTimer();
-              document.getElementById('timerStatus').textContent = 'Finished!';
-              document.getElementById('timerRingWrap').classList.add('timer-done-bounce');
-              playTimerCompleteChime();
-              showToast('Timer complete!');
-            }
-          }, 1000);
-        }
-      };
-
-      function pauseTimer() {
+      window.toggleTimer = function () {
         if (timerInterval) {
           clearInterval(timerInterval);
           timerInterval = null;
+          document.getElementById('timerStartPauseBtn').textContent = 'Resume';
+          document.getElementById('timerStatusText').textContent = 'Paused';
+          return;
         }
-        const btn = document.getElementById('timerStartPauseBtn');
-        if (btn) btn.textContent = 'Start';
-      }
+        if (timerRemainingSec <= 0) timerRemainingSec = timerTotalSec;
+        document.getElementById('timerStartPauseBtn').textContent = 'Pause';
+        document.getElementById('timerStatusText').textContent = 'Focusing...';
+
+        timerInterval = setInterval(function () {
+          timerRemainingSec--;
+          updateTimerDisplay();
+
+          if (timerRemainingSec > 0 && timerRemainingSec <= 3) {
+            playTick(false);
+            vibrate(25);
+          }
+
+          if (timerRemainingSec <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('timerStartPauseBtn').textContent = 'Start';
+            document.getElementById('timerStatusText').textContent = 'Complete!';
+            playChime();
+            vibrate([80, 40, 80]);
+            showToast('Focus session complete!');
+          }
+        }, 1000);
+      };
 
       window.resetTimer = function () {
-        pauseTimer();
-        timerRemaining = timerTotal;
-        document.getElementById('timerStatus').textContent = 'Ready';
-        document.getElementById('timerRingWrap').classList.remove('timer-done-bounce');
-        updateTimerUI();
-        feedbackTap();
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        timerRemainingSec = timerTotalSec;
+        document.getElementById('timerStartPauseBtn').textContent = 'Start';
+        document.getElementById('timerStatusText').textContent = 'Ready';
+        updateTimerDisplay();
       };
 
-      // ---------- Month Analytics ----------
-      window.shiftMonth = function (delta) {
-        let m = state.selectedMonth + delta;
-        let y = state.selectedYear;
-        if (m < 0) { m = 11; y--; }
-        if (m > 11) { m = 0; y++; }
-        state.selectedMonth = m;
-        state.selectedYear = y;
-        feedbackTap();
-        renderMonth();
-      };
-
-      function renderMonth() {
-        const y = state.selectedYear;
-        const m = state.selectedMonth;
-        document.getElementById('monthLabel').textContent = `${MONTH_NAMES[m]} ${y}`;
-
-        const daysInMonth = new Date(y, m + 1, 0).getDate();
-        const startOffset = (new Date(y, m, 1).getDay() + 6) % 7;
-
-        let gridHtml = '';
-        for (let i = 0; i < startOffset; i++) gridHtml += '<div></div>';
-
-        let totalPct = 0, loggedDays = 0, perfectDays = 0, bestStreak = 0, curStreak = 0;
-        const itemStats = {};
-
-        for (let day = 1; day <= daysInMonth; day++) {
-          const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-          const st = getDayStats(key);
-          if (st.logged) {
-            totalPct += st.pct;
-            loggedDays++;
-            const wd = getWeekdayFromDateKey(key);
-            const tasks = state.schedules[wd] || [];
-            const log = state.logs[key];
-            if (log) {
-              tasks.forEach(t => {
-                if (!itemStats[t.title]) itemStats[t.title] = { done: 0, total: 0 };
-                itemStats[t.title].total++;
-                if (log.completedIds.includes(t.id)) itemStats[t.title].done++;
-              });
-            }
-          }
-          if (st.total > 0 && st.pct === 100) {
-            perfectDays++;
-            curStreak++;
-            if (curStreak > bestStreak) bestStreak = curStreak;
-          } else {
-            curStreak = 0;
-          }
-
-          let colorClass = 'bg-slate-200/70 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400';
-          if (st.pct === 100) colorClass = 'bg-[#10B981] text-white';
-          else if (st.pct >= 50) colorClass = 'bg-[#0EA5E9] dark:bg-sky-600 text-white';
-          else if (st.pct >= 1) colorClass = 'bg-sky-200 dark:bg-sky-900/70 text-sky-900 dark:text-sky-200';
-
-          gridHtml += `<button type="button" onclick="openDateFromHeatmap('${key}')" title="${key}: ${st.pct}%"
-            class="aspect-square rounded-lg flex items-center justify-center text-xs font-bold tabular-nums transition-transform hover:scale-105 active:scale-95 ${colorClass}">${day}</button>`;
-        }
-
-        document.getElementById('monthHeatmapGrid').innerHTML = gridHtml;
-        document.getElementById('monthAvgStat').textContent = `${loggedDays ? Math.round(totalPct / loggedDays) : 0}%`;
-        document.getElementById('monthPerfectStat').textContent = String(perfectDays);
-        document.getElementById('monthStreakStat').textContent = `${bestStreak}d`;
-
-        const consistencyEl = document.getElementById('monthItemConsistency');
-        const entries = Object.entries(itemStats);
-        if (entries.length === 0) {
-          consistencyEl.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">No items logged this month yet.</p>';
-        } else {
-          consistencyEl.innerHTML = entries.map(([title, s]) => {
-            const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
-            return `
-              <div>
-                <div class="flex items-center justify-between text-xs mb-1">
-                  <span class="font-bold text-[#0F172A] dark:text-slate-200 truncate pr-2">${escapeHtml(title)}</span>
-                  <span class="font-bold tabular-nums text-slate-500 dark:text-slate-400 shrink-0">${pct}% (${s.done}/${s.total})</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-blue-100 dark:bg-slate-800 overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-[#2563EB] to-[#10B981] rounded-full" style="width:${pct}%"></div>
-                </div>
-              </div>`;
-          }).join('');
-        }
-      }
-
-      window.openDateFromHeatmap = function (dateKey) {
-        state.selectedDate = dateKey;
-        switchTab('today');
-      };
-
-      // ---------- Year Analytics ----------
-      window.shiftYear = function (delta) {
-        state.viewYear += delta;
-        feedbackTap();
-        renderYear();
-      };
-
-      function renderYear() {
-        const y = state.viewYear;
-        document.getElementById('yearLabel').textContent = String(y);
-
-        let totalDaysLogged = 0, totalPctSum = 0, totalTasksDone = 0;
-        let bestMonthName = '\u2014', bestMonthPct = -1;
-        const catDone = { Health: 0, Fitness: 0, Mindfulness: 0, Personal: 0 };
-        const catTotal = { Health: 0, Fitness: 0, Mindfulness: 0, Personal: 0 };
-
-        let monthsHtml = '';
-        for (let m = 0; m < 12; m++) {
-          const daysInMonth = new Date(y, m + 1, 0).getDate();
-          let mLogged = 0, mPctSum = 0, mPerfect = 0;
-
-          for (let d = 1; d <= daysInMonth; d++) {
-            const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-            const st = getDayStats(key);
-            if (st.logged) {
-              mLogged++; mPctSum += st.pct; totalDaysLogged++; totalPctSum += st.pct; totalTasksDone += st.done;
-              if (st.pct === 100) mPerfect++;
-              const wd = getWeekdayFromDateKey(key);
-              const tasks = state.schedules[wd] || [];
-              const log = state.logs[key];
-              if (log) {
-                tasks.forEach(t => {
-                  const cat = CATEGORIES.includes(t.category) ? t.category : 'Personal';
-                  catTotal[cat]++;
-                  if (log.completedIds.includes(t.id)) catDone[cat]++;
-                });
-              }
-            }
-          }
-
-          const mAvg = mLogged ? Math.round(mPctSum / mLogged) : 0;
-          if (mLogged > 0 && mAvg > bestMonthPct) { bestMonthPct = mAvg; bestMonthName = MONTH_SHORT[m]; }
-
-          monthsHtml += `
-            <button type="button" onclick="openMonthFromYear(${y}, ${m})"
-              class="p-3 rounded-xl bg-[#F4F7FC] dark:bg-slate-900/60 border border-blue-200/60 dark:border-slate-800 hover:border-[#2563EB] text-left transition-all active:scale-95">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#0F172A] dark:text-white">${MONTH_SHORT[m]}</span>
-                <span class="text-xs font-bold tabular-nums ${mAvg >= 80 ? 'text-[#10B981]' : 'text-[#2563EB] dark:text-[#0EA5E9]'}">${mAvg}%</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-blue-100 dark:bg-slate-700 mt-2 overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-[#2563EB] to-[#10B981] rounded-full" style="width:${mAvg}%"></div>
-              </div>
-              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5">${mLogged} logged \u2022 ${mPerfect} perfect</p>
-            </button>`;
-        }
-
-        document.getElementById('yearMonthsGrid').innerHTML = monthsHtml;
-        document.getElementById('yearDaysStat').textContent = String(totalDaysLogged);
-        document.getElementById('yearAvgStat').textContent = `${totalDaysLogged ? Math.round(totalPctSum / totalDaysLogged) : 0}%`;
-        document.getElementById('yearBestMonthStat').textContent = bestMonthName;
-        document.getElementById('yearTasksDoneStat').textContent = String(totalTasksDone);
-
-        document.getElementById('yearCategoryBars').innerHTML = CATEGORIES.map(cat => {
-          const pct = catTotal[cat] ? Math.round((catDone[cat] / catTotal[cat]) * 100) : 0;
-          const color = cat === 'Health' ? 'bg-[#10B981]'
-            : cat === 'Fitness' ? 'bg-indigo-500'
-            : cat === 'Mindfulness' ? 'bg-purple-500'
-            : 'bg-[#2563EB]';
-          return `
-            <div>
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-[#0F172A] dark:text-slate-200">${cat}</span>
-                <span class="font-bold tabular-nums text-slate-500 dark:text-slate-400">${pct}% (${catDone[cat]}/${catTotal[cat]})</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full bg-blue-100 dark:bg-slate-800 overflow-hidden">
-                <div class="h-full ${color} rounded-full" style="width:${pct}%"></div>
-              </div>
-            </div>`;
-        }).join('');
-      }
-
-      window.openMonthFromYear = function (year, month) {
-        state.selectedYear = year;
-        state.selectedMonth = month;
-        switchTab('month');
-      };
-
-      // ---------- Backup / Import ----------
+      // ---------- BACKUP / RESTORE / CLEAR ----------
       window.exportBackup = function () {
-        const blob = new Blob([JSON.stringify({ schedules: state.schedules, logs: state.logs }, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `incredible-life-backup-${formatDateKey(new Date())}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        feedbackSave();
-        showToast('Backup exported');
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `incredible-life-backup-${dateKey(new Date())}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup downloaded');
+        } catch (err) {
+          showToast('Could not export backup');
+        }
       };
 
       window.triggerImport = function () {
@@ -2056,48 +1475,164 @@
         const reader = new FileReader();
         reader.onload = function (e) {
           try {
-            const parsed = JSON.parse(e.target.result);
-            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-            if (parsed.schedules && typeof parsed.schedules === 'object') state.schedules = parsed.schedules;
-            if (parsed.logs && typeof parsed.logs === 'object') state.logs = parsed.logs;
-            for (let d = 0; d <= 6; d++) {
-              if (!Array.isArray(state.schedules[d])) state.schedules[d] = [];
+            const parsed = JSON.parse(String(e.target.result));
+            if (parsed && parsed.schedules && parsed.logs) {
+              state = parsed;
+              saveState();
+              renderAll();
+              showToast('Backup restored');
+            } else {
+              showToast('Invalid backup file');
             }
-            saveState();
-            feedbackSave();
-            showToast('Backup imported!');
-            switchTab(state.activeTab);
           } catch (err) {
-            showToast('Invalid JSON backup file');
+            showToast('Failed to read JSON file');
           }
+          event.target.value = '';
         };
         reader.readAsText(file);
-        event.target.value = '';
       };
 
-      // ---------- Initialize ----------
-      function init() {
-        loadTheme();
-        loadState();
-        initMoonParallax();
-        switchTab('today');
+      window.openClearModal = function () {
+        const modal = document.getElementById('clearModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.closeClearModal = function () {
+        const modal = document.getElementById('clearModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      window.confirmClearAllData = function () {
+        state = getEmptyState();
+        saveState();
+        closeClearModal();
+        renderAll();
+        showToast('All data cleared');
+      };
+
+      // ---------- EXIT & REOPEN ----------
+      window.exitApp = function () {
+        try { window.close(); } catch (err) { /* Browser may block close */ }
+        const screen = document.getElementById('exitScreen');
+        screen.classList.remove('hidden');
+        screen.classList.add('flex');
+      };
+
+      window.reopenApp = function () {
+        const screen = document.getElementById('exitScreen');
+        screen.classList.add('hidden');
+        screen.classList.remove('flex');
+      };
+
+      // ---------- TOAST ----------
+      let toastTimeout = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('toast-animate');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 2400);
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
-  </script>
+      // ---------- INTERACTIVE STARFIELD CANVAS & MOON PARALLAX ----------
+      function initStarfield() {
+        const canvas = document.getElementById('starfieldCanvas');
+        const moonWrap = document.getElementById('moonParallaxWrap');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
 
-  <!-- Safe Service Worker Registration for PWA -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        let width = 0, height = 0, stars = [];
+        const target = { x: 0, y: 0 };
+        const current = { x: 0, y: 0 };
+        const palette = ['#AFDBF5', '#0047AB', '#0B1120', '#AFDBF5', '#1A2C5B'];
+
+        function resize() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(95, Math.max(40, Math.floor((width * height) / 13500)));
+          stars = Array.from({ length: count }, function (_, i) {
+            return {
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: Math.random() * 1.6 + 0.6,
+              depth: Math.random() * 0.8 + 0.25,
+              phase: Math.random() * Math.PI * 2,
+              speed: Math.random() * 0.018 + 0.008,
+              color: palette[i % palette.length]
+            };
+          });
+        }
+
+        function handleMove(clientX, clientY) {
+          if (!width || !height) return;
+          target.x = ((clientX / width) - 0.5) * 28;
+          target.y = ((clientY / height) - 0.5) * 22;
+        }
+
+        window.addEventListener('resize', resize, { passive: true });
+        window.addEventListener('mousemove', function (e) { handleMove(e.clientX, e.clientY); }, { passive: true });
+        window.addEventListener('touchmove', function (e) {
+          if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        function tick() {
+          current.x += (target.x - current.x) * 0.06;
+          current.y += (target.y - current.y) * 0.06;
+
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            s.phase += s.speed;
+            const twinkle = 0.5 + 0.5 * Math.sin(s.phase);
+            const px = ((s.x + current.x * s.depth) % width + width) % width;
+            const py = ((s.y + current.y * s.depth) % height + height) % height;
+
+            ctx.globalAlpha = 0.16 + twinkle * 0.32;
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(px, py, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          if (moonWrap) {
+            moonWrap.style.transform = `translate3d(${(-current.x * 0.45).toFixed(2)}px, ${(-current.y * 0.45).toFixed(2)}px, 0)`;
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        resize();
+        tick();
+      }
+
+      // ---------- SAFE SERVICE WORKER REGISTRATION ----------
+      function registerSW() {
+        try {
+          if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          }
+        } catch (err) { /* safe no-op */ }
+      }
+
+      // ---------- BOOT ----------
+      window.addEventListener('load', function () {
+        initStarfield();
+        registerSW();
+        updateTimerDisplay();
+        renderAll();
       });
-    }
+    })();
   </script>
 </body>
 </html>
