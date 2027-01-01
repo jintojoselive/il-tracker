@@ -1,4 +1,4 @@
-const CACHE = 'il-tracker-v2';
+const CACHE = 'il-tracker-v3';
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json']))
